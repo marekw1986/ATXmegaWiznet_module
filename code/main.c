@@ -28,7 +28,7 @@
 #include "hamqtt.h"
 #include "wolfmqtt/mqtt_client.h"
 #include "usb_cdc/cdc.h"
-//#include "usb/usb_xmega.h"
+#include "clock/sysclk.h"
 
 #define SOCKET_DHCP 1
 #define SOCKET_SNTP 2
@@ -81,18 +81,11 @@ int main(int argc, char** argv) {
 	//unsigned char mysocket;
     
     initialize_clock();
+    //sysclk_init();
     initialize_peripherals();
     uart_init();    
     
     stdout = &mystdout;
-    
-	//usb_configure_clock();
-
-	// Enable USB interrupts
-	//USB.INTCTRLA = /*USB_SOFIE_bm |*/ USB_BUSEVIE_bm | USB_INTLVL_MED_gc;
-	//USB.INTCTRLB = USB_TRNIE_bm | USB_SETUPIE_bm;
-
-	//usb_init();    
     
     printf(PSTR("Start...\r\n"));
     
@@ -160,8 +153,8 @@ int main(int argc, char** argv) {
 static void uart_init (void) {
     USARTD0_CTRLB |= USART_RXEN_bm|USART_TXEN_bm; //enable usart receiver and transmitter
     USARTD0_CTRLC |= USART_CHSIZE1_bm|USART_CHSIZE0_bm; //asynchronous usart char size 8-bit, 1 stop bit, no parity
-    USARTD0_BAUDCTRLA = 0x2E; //BSEL is 2094 (0x082E)
-    USARTD0_BAUDCTRLB = 0x98; //BSCALE is -7    
+    USARTD0_BAUDCTRLA = 0x03; //BSEL is 1539 (0x603)
+    USARTD0_BAUDCTRLB = 0x96; //BSCALE is -7
 }
 
 static int uart_putchar(char c, FILE *stream) {
