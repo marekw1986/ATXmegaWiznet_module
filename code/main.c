@@ -27,6 +27,7 @@
 #include "wiznet/Internet/SNTP/sntp.h"
 #include "hamqtt.h"
 #include "wolfmqtt/mqtt_client.h"
+#include "usb_cdc/cdc.h"
 //#include "usb/usb_xmega.h"
 
 #define SOCKET_DHCP 1
@@ -127,6 +128,8 @@ int main(int argc, char** argv) {
     
     //usb_attach();
     
+    cdc_start();
+    
     WDT_Disable();
     WDT_EnableAndSetTimeout(WDT_PER_2KCLK_gc);
     
@@ -137,6 +140,7 @@ int main(int argc, char** argv) {
         handle_blink();
         handle_write();
         disk_timerproc();
+        handle_cdc();
         
         if ((uint32_t)(millis() - watchdog_timer) > 200) {
             watchdog_timer = millis();
@@ -168,26 +172,28 @@ static int uart_putchar(char c, FILE *stream) {
     return 0;
 }
 
-static inline void initialize_clock (void) {
-        // ========= System Clock configuration =========
-    // Set to external 8Mhz crystal, using the PLL at *2
-    // set it to be a 2-9Mhz crystal with a slow start-up time.
-    OSC.XOSCCTRL = OSC_FRQRANGE_2TO9_gc | OSC_XOSCSEL_XTAL_16KCLK_gc ;
-    OSC.CTRL |= OSC_XOSCEN_bm ; // enable it
-    while( (OSC.STATUS & OSC_XOSCRDY_bm) == 0 ){} // wait until it's stable
-    
-    // The external crystal is now running and stable.
-    // (Note that it's not yet selected as the clock source)
-    // Now configure the PLL to be eXternal oscillator * 2
-    OSC.PLLCTRL = OSC_PLLSRC_XOSC_gc | 4;
-    
-    // now enable the PLL...
-    OSC.CTRL |= OSC_PLLEN_bm ; // enable the PLL...
-    while( (OSC.STATUS & OSC_PLLRDY_bm) == 0 ){} // wait until it's stable
-    
-    // And now, *finally*, we can switch from the internal 2Mhz clock to the PLL
-    CCP = CCP_IOREG_gc;	// protected write follows   
-    CLK.CTRL = CLK_SCLKSEL_PLL_gc;	// The System clock is now  PLL (16Mhz * 2)    
+static inline void initialize_clock(void)
+{
+    // ---- external 8MHz crystal ----
+    OSC.XOSCCTRL = OSC_FRQRANGE_2TO9_gc | OSC_XOSCSEL_XTAL_16KCLK_gc;
+    OSC.CTRL |= OSC_XOSCEN_bm;
+    while (!(OSC.STATUS & OSC_XOSCRDY_bm)) {}
+
+    // ---- PLL: 8MHz * 6 = 48MHz (required exactly for USB) ----
+    OSC.PLLCTRL = OSC_PLLSRC_XOSC_gc | 6;
+    OSC.CTRL |= OSC_PLLEN_bm;
+    while (!(OSC.STATUS & OSC_PLLRDY_bm)) {}
+
+    // ---- CPU: divide PLL output by 2 -> 24MHz (stay under 32MHz max) ----
+    CCP = CCP_IOREG_gc;
+    CLK.PSCTRL = CLK_PSADIV_2_gc;   // prescaler A = /2, B/C = /1
+
+    CCP = CCP_IOREG_gc;
+    CLK.CTRL = CLK_SCLKSEL_PLL_gc; // switch sysclock to PLL (post-prescale = 24MHz)
+
+    // ---- USB: route undivided PLL (48MHz) to USB peripheral ----
+    CLK.USBCTRL = CLK_USBSRC_PLL_gc;   // USBPSDIV=0 => /1 (PLL freq must be 48MHz)
+    CLK.USBCTRL |= CLK_USBSEN_bm;      // enable USB clock
 }
 
 static inline void initialize_peripherals (void) {

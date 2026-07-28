@@ -75,6 +75,6 @@ static inline void cdc_disable(void)
 }
 
 //! \brief Read character from CDC interface and translate to keycode
-keycode_t cdc_getkey(void);
+void handle_cdc(void);
 
 #endif /* CDC_H_INCLUDED */
