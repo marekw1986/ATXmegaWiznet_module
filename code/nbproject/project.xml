@@ -27,6 +27,7 @@
                 <sourceRootElem>clock</sourceRootElem>
                 <sourceRootElem>nvm</sourceRootElem>
                 <sourceRootElem>common</sourceRootElem>
+                <sourceRootElem>parser</sourceRootElem>
             </sourceRootList>
             <confList>
                 <confElem>

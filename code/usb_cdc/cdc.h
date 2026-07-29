@@ -77,4 +77,7 @@ static inline void cdc_disable(void)
 //! \brief Read character from CDC interface and translate to keycode
 void handle_cdc(void);
 
+void cdc_puts(const char* str);
+void cdc_puts_P(const char* str);
+
 #endif /* CDC_H_INCLUDED */

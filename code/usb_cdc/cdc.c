@@ -1,6 +1,8 @@
 #include <avr/pgmspace.h>
 #include <string.h>
 #include "cdc.h"
+#include "../time/my_time.h"
+#include "../common/parser.h"
 
 #define CDC_LINE_BUF_SIZE   64
 
@@ -40,9 +42,24 @@ static void cdc_put_welcome(void)
 	}
 }
 
+void cdc_puts(const char* str) {
+    while(*str) {
+        udi_cdc_putc(*str);
+        str++;
+    }
+}
+
+void cdc_puts_P(const char* str) {
+    char c;
+    while((c = pgm_read_byte(str))) {
+        udi_cdc_putc(c);
+        str++;
+    }
+}
+
 void handle_cdc(void)
 {
-	if (cdc_welcome_pending && udi_cdc_is_tx_ready()) {
+    if (cdc_welcome_pending && udi_cdc_is_tx_ready()) {
 		cdc_put_welcome();
 		cdc_welcome_pending = false;
 	}
@@ -50,22 +67,27 @@ void handle_cdc(void)
 	if (!udi_cdc_is_rx_ready()) {
 		return;
 	}
-
-	char c = udi_cdc_getc();
-
-	if (c == '\r' || c == '\n') {
-		if (line_pos > 0) {
-			line_buf[line_pos] = '\0';
-			//your_parser_function(line_buf);
-			line_pos = 0;
-		}
-		return;
-	}
-
-	if (line_pos < CDC_LINE_BUF_SIZE - 1) {
-		line_buf[line_pos++] = c;
-	} else {
-		line_pos = 0;
-	}
+    
+    char c = udi_cdc_getc();
+    if (c == '\r' || c == '\n') {
+        if (line_pos > 0) {
+            line_buf[line_pos] = '\0';
+            if (udi_cdc_is_tx_ready()) {
+                udi_cdc_putc('\r');
+                udi_cdc_putc('\n');
+            }
+            parse_data(line_buf);
+            line_pos = 0;
+        }
+        return;
+    }
+    if (line_pos < CDC_LINE_BUF_SIZE - 1) {
+        line_buf[line_pos++] = c;
+        if (udi_cdc_is_tx_ready()) {
+            udi_cdc_putc(c);
+        }
+    } else {
+        line_pos = 0;
+    }
 }
 

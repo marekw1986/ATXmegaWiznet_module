@@ -24,6 +24,7 @@
         <itemPath>common/assembler.h</itemPath>
         <itemPath>common/gas.h</itemPath>
         <itemPath>common/iar.h</itemPath>
+        <itemPath>common/parser.h</itemPath>
       </logicalFolder>
       <logicalFolder name="f2" displayName="FATFS" projectFiles="true">
         <itemPath>fatfs/diskio.h</itemPath>
@@ -98,6 +99,9 @@
       <logicalFolder name="f5" displayName="CLOCK" projectFiles="true">
         <itemPath>clock/sysclk.c</itemPath>
       </logicalFolder>
+      <logicalFolder name="f7" displayName="COMMON" projectFiles="true">
+        <itemPath>common/parser.c</itemPath>
+      </logicalFolder>
       <logicalFolder name="f2" displayName="FATFS" projectFiles="true">
         <itemPath>fatfs/ff.c</itemPath>
         <itemPath>fatfs/ffsystem.c</itemPath>
@@ -163,6 +167,7 @@
     <Elem>clock</Elem>
     <Elem>nvm</Elem>
     <Elem>common</Elem>
+    <Elem>parser</Elem>
   </sourceRootList>
   <projectmakefile>Makefile</projectmakefile>
   <confs>
@@ -264,7 +269,7 @@
         <property key="no-system-directories" value="false"/>
         <property key="optimization-level" value="-O1"/>
         <property key="pack-struct" value="true"/>
-        <property key="preprocessor-macros" value="F_CPU=32000000;_WIZCHIP_=W5100"/>
+        <property key="preprocessor-macros" value="F_CPU=24000000;_WIZCHIP_=W5100"/>
         <property key="preprocessor-macros-undefined" value=""/>
         <property key="save-temps" value="false"/>
         <property key="short-calls" value="false"/>
