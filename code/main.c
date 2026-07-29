@@ -119,8 +119,6 @@ int main(int argc, char** argv) {
     //PMIC.CTRL = PMIC_LOLVLEN_bm | PMIC_MEDLVLEN_bm | PMIC_HILVLEN_bm; 
     sei();
     
-    //usb_attach();
-    
     cdc_start();
     
     WDT_Disable();

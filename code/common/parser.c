@@ -8,6 +8,7 @@
 #include <avr/wdt.h>
 
 #include "parser.h"
+#include "../common/common.h"
 #include "../usb_cdc/cdc.h"
 
 static int8_t uptime_service(uint8_t inout, char * params);
@@ -94,7 +95,7 @@ void parse_data(char * pBuf) {
 		}
 	}
 
-	if( CMD_CNT == i ) cdc_puts_P(PSTR("UNKNOWN COMMAND\r\n"));
+	if( CMD_CNT == i ) cdc_puts_P(PSTR("unknown command\r\n"));
 }
 
 
@@ -106,7 +107,7 @@ static int8_t uptime_service(uint8_t inout, char * params) {
     uint32_t uptime = 42;
     
 	if ((inout == 0) || (inout == 2)) {
-		snprintf_P(temp, sizeof(temp), PSTR("uptime: %ld\r\n"), uptime);
+		snprintf_P(temp, sizeof(temp), PSTR("%ld\r\n"), uptime);
 		cdc_puts(temp);
 		return 0;
 	}
@@ -122,7 +123,7 @@ static int8_t time_service(uint8_t inout, char * params) {
 		cli();
 //		time = rtc;
 		sei();
-		snprintf_P(temp, sizeof(temp), PSTR("time: %lu\r\n"), time);
+		snprintf_P(temp, sizeof(temp), PSTR("%lu\r\n"), time);
 		cdc_puts(temp);
 		return 0;
 	}
@@ -184,13 +185,13 @@ static int8_t dnsip_service(uint8_t inout, char * params) {
 	char temp[50];
 	
 	if ((inout == 0) || (inout == 1)) {
-//		if (inout == 1) {
-//			if (!(parse_ip(params, cfg.dnsip))) {
-//				cdc_puts_P(PSTR("INVALID IP NUMBER\r\n"));
-//				return -1;
-//			}
-//		}
-//		snprintf_P(temp, sizeof(temp), PSTR("dnsip: %i.%i.%i.%i\r\n"), cfg.dnsip[0], cfg.dnsip[1], cfg.dnsip[2], cfg.dnsip[3]);
+		if (inout == 1) {
+			if (!(parse_ip(params, cfg.dnsip))) {
+				cdc_puts_P(PSTR("INVALID IP NUMBER\r\n"));
+				return -1;
+			}
+		}
+		snprintf_P(temp, sizeof(temp), PSTR("%i.%i.%i.%i\r\n"), cfg.dnsip[0], cfg.dnsip[1], cfg.dnsip[2], cfg.dnsip[3]);
 		cdc_puts(temp);
 		return 0;
 	}

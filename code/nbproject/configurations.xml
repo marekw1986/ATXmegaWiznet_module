@@ -25,6 +25,7 @@
         <itemPath>common/gas.h</itemPath>
         <itemPath>common/iar.h</itemPath>
         <itemPath>common/parser.h</itemPath>
+        <itemPath>common/common.h</itemPath>
       </logicalFolder>
       <logicalFolder name="f2" displayName="FATFS" projectFiles="true">
         <itemPath>fatfs/diskio.h</itemPath>
@@ -101,6 +102,7 @@
       </logicalFolder>
       <logicalFolder name="f7" displayName="COMMON" projectFiles="true">
         <itemPath>common/parser.c</itemPath>
+        <itemPath>common/common.c</itemPath>
       </logicalFolder>
       <logicalFolder name="f2" displayName="FATFS" projectFiles="true">
         <itemPath>fatfs/ff.c</itemPath>
