@@ -127,9 +127,9 @@ int main(int argc, char** argv) {
     WDT_EnableAndSetTimeout(WDT_PER_2KCLK_gc);
     
     while (1) {
-        dhcp_handle();
-        sntp_handle();
-        mqtt_handle();
+//        dhcp_handle();
+//        sntp_handle();
+//        mqtt_handle();
         handle_blink();
         handle_write();
         disk_timerproc();
@@ -138,13 +138,7 @@ int main(int argc, char** argv) {
         if ((uint32_t)(millis() - watchdog_timer) > 200) {
             watchdog_timer = millis();
             WDT_Reset();
-        }
-        
-        if ((uint32_t)(millis() - test_timer) > 5000) {
-            test_timer = millis();
-            //printf_P("Testing function writeSPI()\r\n");
-            //writeSPI(0xFF);
-        }        
+        }      
     }
 
     return (EXIT_SUCCESS);
