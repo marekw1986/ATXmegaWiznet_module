@@ -126,7 +126,7 @@ int main(int argc, char** argv) {
     WDT_EnableAndSetTimeout(WDT_PER_2KCLK_gc);
     
     while (1) {
-//        dhcp_handle();
+        dhcp_handle();
 //        sntp_handle();
 //        mqtt_handle();
         handle_blink();
