@@ -6,12 +6,13 @@
  */
 
 #include "common.h"
+#include "../nvm/nvm.h"
 
 cfg_t cfg;
 
-//cfg_t eeprom_cfg EEMEM;
+#define CFG_EEPROM_ADDR   0x00
 
-const cfg_t pgm_cfg PROGMEM ={
+const cfg_t pgm_cfg PROGMEM = {
 	//dnsip
 	{8, 8, 8, 8},
 	//graddr
@@ -61,42 +62,37 @@ uint8_t parse_mac(char *src, uint8_t dst[]) {
 }
 
 
-//void copy_eem_to_ram( void ) {
-//	eeprom_read_block( &cfg, &eeprom_cfg, sizeof(cfg) );
-//}
-//
-//
-//void copy_ram_to_eem( void ) {
-//	eeprom_write_block( &cfg, &eeprom_cfg, sizeof(cfg) );
-//}
-//
-//
-//void copy_pgm_to_ram( void ) {
-//	memcpy_P( &cfg, &pgm_cfg, sizeof(cfg) );
-//}
-//
-//
-//void load_defaults( void ) {
-//	copy_pgm_to_ram();
-//	copy_ram_to_eem();
-//}
+void copy_eem_to_ram( void ) {
+	nvm_wait_until_ready();
+	nvm_eeprom_read_buffer( CFG_EEPROM_ADDR, &cfg, sizeof(cfg) );
+}
 
+void copy_ram_to_eem( void ) {
+	nvm_wait_until_ready();
+	nvm_eeprom_erase_and_write_buffer( CFG_EEPROM_ADDR, &cfg, sizeof(cfg) );
+}
 
-//void check_and_load_defaults( void ) {
-//	uint8_t i, len = sizeof( cfg );
-//	uint8_t * ram_wsk = (uint8_t*)&cfg;
-//
-//	copy_eem_to_ram();
-//	for(i=0; i<len; i++) {
-//		if( 0xff == *ram_wsk++ ) continue;
-//		break;
-//	}
-//
-//	if( i == len ) {
-//		load_defaults();
-//	}
-//
-//}
+void copy_pgm_to_ram( void ) {
+	memcpy_P( &cfg, &pgm_cfg, sizeof(cfg) );
+}
+
+void load_defaults( void ) {
+	copy_pgm_to_ram();
+	copy_ram_to_eem();
+}
+
+void check_and_load_defaults( void ) {
+	uint8_t i, len = sizeof( cfg );
+	uint8_t * ram_wsk = (uint8_t*)&cfg;
+	copy_eem_to_ram();
+	for(i=0; i<len; i++) {
+		if( 0xff == *ram_wsk++ ) continue;
+		break;
+	}
+	if( i == len ) {
+		load_defaults();
+	}
+}
 
 
 uint8_t mac_is_null (uint8_t *mac) {

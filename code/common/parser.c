@@ -172,42 +172,34 @@ static int8_t dnsip_service(uint8_t inout, char * params) {
 	
 	char temp[50];
 	
-	if (inout == READ_OR_EXECUTE) {
-		if (inout == 1) {
-			if (!(parse_ip(params, cfg.dnsip))) {
-				cdc_puts_P(PSTR("INVALID IP NUMBER\r\n"));
-				return -1;
-			}
-		}
-		snprintf_P(temp, sizeof(temp), PSTR("%i.%i.%i.%i\r\n"), cfg.dnsip[0], cfg.dnsip[1], cfg.dnsip[2], cfg.dnsip[3]);
-		cdc_puts(temp);
-		return 0;
-	}
-	else return -1;
+	if (inout == SET_VALUE) {
+        if (!(parse_ip(params, cfg.dnsip))) {
+            cdc_puts_P(PSTR("INVALID IP NUMBER\r\n"));
+            return -1;
+        }
+    }
+    
+    snprintf_P(temp, sizeof(temp), PSTR("%i.%i.%i.%i\r\n"), cfg.dnsip[0], cfg.dnsip[1], cfg.dnsip[2], cfg.dnsip[3]);
+    cdc_puts(temp);
+    return 0;
 }
 
 static int8_t ntpaddr_service(uint8_t inout, char * params) {
-	
-	char temp[50];
-	char *ptr;	
-	
-	if (inout == READ_OR_EXECUTE) {
-		if (inout == 1) {
-			ptr = strtok_P(params, PSTR("\r\n "));
-			while (ptr) ptr = strtok_P(NULL, PSTR("\r\n "));
-//			strncpy(cfg.ntpaddr, params, sizeof(cfg.ntpaddr));
-		}
-//		snprintf_P(temp, sizeof(temp), PSTR("ntpaddr: %s\r\n"), cfg.ntpaddr);
-		cdc_puts(temp);
-		return 0;
+	if (inout == SET_VALUE) {
+		if (!params) return -1;
+		strncpy(cfg.ntpaddr, params, sizeof(cfg.ntpaddr) - 1);
+		cfg.ntpaddr[sizeof(cfg.ntpaddr) - 1] = '\0';
 	}
-	else return -1;
+    
+	cdc_puts(cfg.ntpaddr);
+    cdc_puts_P(PSTR("\r\n"));
+	return 0;
 }
 
 
 static int8_t save_config_service(uint8_t inout, char * params) {
 	if (inout == READ_OR_EXECUTE) {
-//		copy_ram_to_eem();
+		copy_ram_to_eem();
 		cdc_puts_P(PSTR("config saved\r\n"));
 		return 0;
 	}
@@ -231,7 +223,7 @@ static int8_t mac_service(uint8_t inout, char * params) {
 static int8_t factory_service(uint8_t inout, char * params) {
 	
 	if (inout == READ_OR_EXECUTE) {
-		//load_defaults();
+		load_defaults();
 		wdt_enable(WDTO_15MS);
 		while(1);
 	}

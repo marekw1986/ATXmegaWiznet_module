@@ -29,6 +29,7 @@
 #include "wolfmqtt/mqtt_client.h"
 #include "usb_cdc/cdc.h"
 #include "clock/sysclk.h"
+#include "common/common.h"
 
 #define SOCKET_DHCP 1
 #define SOCKET_SNTP 2
@@ -89,8 +90,8 @@ int main(int argc, char** argv) {
     
     printf(PSTR("Start...\r\n"));
     
+    check_and_load_defaults();
     time_init();
-    
     wizchip_initialize();
     
     res = f_mount(&SDFatFS, "", 0);
