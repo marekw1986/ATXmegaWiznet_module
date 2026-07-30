@@ -10,9 +10,11 @@
 #include "parser.h"
 #include "../common/common.h"
 #include "../usb_cdc/cdc.h"
+#include "../time/my_time.h"
 
 enum {SET_VALUE, READ_OR_EXECUTE};
 
+static int8_t status_service(uint8_t inout, char * params);
 static int8_t uptime_service(uint8_t inout, char * params);
 static int8_t time_service(uint8_t inout, char * params);
 static int8_t reset_service(uint8_t inout, char * params);
@@ -30,6 +32,7 @@ static int8_t factory_service(uint8_t inout, char * params);
 #define CMD_CNT 	15
 
 const cmd_t commands[CMD_CNT] PROGMEM = {
+        {"status",      status_service},
 		{"uptime",      uptime_service},
 		{"time",		time_service},
 		{"reset",		reset_service},
@@ -90,14 +93,44 @@ void parse_data(char * pBuf) {
 
 
 // Callbacks
+static int8_t status_service(uint8_t inout, char * params) {
+	
+	char temp[50];
+    
+	if (inout == READ_OR_EXECUTE) {
+        snprintf_P(temp, sizeof(temp), PSTR("Uptime: %ld\r\n"), get_uptime());
+		cdc_puts(temp);
+        {
+            ctlwizchip(CW_GET_ID, (void *)temp);
+            cdc_puts(temp);
+            cdc_puts_P(PSTR(" netinfo\r\n"));
+            wiz_NetInfo net_info;
+            ctlnetwork(CN_GET_NETINFO, (void *)&net_info);
+            cdc_puts_P(PSTR("    Network configuration: "));
+            cdc_puts_P((net_info.dhcp == NETINFO_DHCP) ? PSTR("DHCP") : PSTR("static"));
+            cdc_puts_P(PSTR("\r\n"));
+            snprintf_P(temp, sizeof(temp), PSTR("    MAC: %02X:%02X:%02X:%02X:%02X:%02X\r\n"), net_info.mac[0], net_info.mac[1], net_info.mac[2], net_info.mac[3], net_info.mac[4], net_info.mac[5]);
+            cdc_puts(temp);
+            snprintf_P(temp, sizeof(temp), PSTR("    IP          : %d.%d.%d.%d\r\n"), net_info.ip[0], net_info.ip[1], net_info.ip[2], net_info.ip[3]);
+            cdc_puts(temp);
+            snprintf_P(temp, sizeof(temp), PSTR("    Subnet Mask : %d.%d.%d.%d\r\n"), net_info.sn[0], net_info.sn[1], net_info.sn[2], net_info.sn[3]);
+            cdc_puts(temp);
+            snprintf_P(temp, sizeof(temp), PSTR("    Gateway     : %d.%d.%d.%d\r\n"), net_info.gw[0], net_info.gw[1], net_info.gw[2], net_info.gw[3]);
+            cdc_puts(temp);
+            snprintf_P(temp, sizeof(temp), PSTR("    DNS         : %d.%d.%d.%d\r\n"), net_info.dns[0], net_info.dns[1], net_info.dns[2], net_info.dns[3]);
+            cdc_puts(temp);
+        }
+		return 0;
+	}
+	else return -1;
+}
+
 static int8_t uptime_service(uint8_t inout, char * params) {
 	
 	char temp[50];
-	
-    uint32_t uptime = 42;
     
 	if (inout == READ_OR_EXECUTE) {
-		snprintf_P(temp, sizeof(temp), PSTR("%ld\r\n"), uptime);
+		snprintf_P(temp, sizeof(temp), PSTR("%ld\r\n"), get_uptime());
 		cdc_puts(temp);
 		return 0;
 	}
@@ -106,18 +139,22 @@ static int8_t uptime_service(uint8_t inout, char * params) {
 
 static int8_t time_service(uint8_t inout, char * params) {
 	
-	uint32_t time = 0;
 	char temp[50];
+    char *endptr;
+    uint32_t value;
 	
-	if (inout == READ_OR_EXECUTE) {
-		cli();
-//		time = rtc;
-		sei();
-		snprintf_P(temp, sizeof(temp), PSTR("%lu\r\n"), time);
-		cdc_puts(temp);
-		return 0;
-	}
-	else return -1;
+	if (inout == SET_VALUE) {
+        value = strtol(params, &endptr, 10);
+        if (*endptr != '\0') {
+            cdc_puts_P("Invalid timestamp\r\n");
+            return -1;
+        }
+        rtc_set_timestamp(value);
+    }
+    
+    snprintf_P(temp, sizeof(temp), PSTR("%lu\r\n"), rtc_get_timestamp());
+    cdc_puts(temp);
+    return 0;
 }
 
 

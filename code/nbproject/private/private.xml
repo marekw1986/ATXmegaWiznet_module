@@ -12,9 +12,12 @@
             <file>file:/home/marek/Dropbox/Projekty/ATXMegaWiznet_module/code/common/gas.h</file>
             <file>file:/home/marek/Dropbox/Projekty/ATXMegaWiznet_module/code/usb_cdc/cdc.h</file>
             <file>file:/home/marek/Dropbox/Projekty/ATXMegaWiznet_module/code/usb_cdc/conf_usb.h</file>
+            <file>file:/home/marek/Dropbox/Projekty/ATXMegaWiznet_module/code/common/common.c</file>
             <file>file:/home/marek/Dropbox/Projekty/ATXMegaWiznet_module/code/usb_cdc/udc.c</file>
             <file>file:/home/marek/Dropbox/Projekty/ATXMegaWiznet_module/code/usb_cdc/usb_protocol.h</file>
             <file>file:/home/marek/Dropbox/Projekty/ATXMegaWiznet_module/code/clock/sysclk.c</file>
+            <file>file:/home/marek/Dropbox/Projekty/ATXMegaWiznet_module/code/common/parser.c</file>
+            <file>file:/home/marek/Dropbox/Projekty/ATXMegaWiznet_module/code/common/common.h</file>
             <file>file:/home/marek/Dropbox/Projekty/ATXMegaWiznet_module/code/main.c</file>
             <file>file:/home/marek/Dropbox/Projekty/ATXMegaWiznet_module/code/nvm/nvm_asm.s</file>
             <file>file:/home/marek/Dropbox/Projekty/ATXMegaWiznet_module/code/usb_cdc/udc.h</file>

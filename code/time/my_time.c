@@ -6,6 +6,7 @@
 
 volatile uint32_t milliseconds = 0;
 volatile uint32_t rtc = 0;
+volatile uint32_t uptime = 0;
 
 void time_init (void) {
     TCC0_PER =  32000; //0x7D00;
@@ -36,6 +37,14 @@ void rtc_set_timestamp(uint32_t new) {
     }    
 }
 
+uint32_t get_uptime(void) {
+    uint32_t tmp;
+    ATOMIC_BLOCK(ATOMIC_RESTORESTATE) {
+        tmp = uptime;
+    }
+    return tmp;
+}
+
 uint32_t get_fattime (void) {
     time_t rawtime;
     struct tm* current_time;
@@ -55,6 +64,7 @@ ISR(TCC0_OVF_vect) {
     milliseconds++;
     if ((milliseconds % 1000) == 0) {
         rtc++;
+        uptime++;
         DHCP_time_handler();
     }
 }
