@@ -38,7 +38,7 @@ const cmd_t commands[CMD_CNT] PROGMEM = {
 		{"reset",		reset_service},
 		{"ip",          myip_service},
 		{"gateway",		gwip_service},
-		{"netmask",	ipmask_service},
+		{"netmask",     ipmask_service},
 		{"dns",         dnsip_service},
         {"dhcp",        dhcp_service},
 		{"ntp",         ntpaddr_service},						
