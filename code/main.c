@@ -40,15 +40,15 @@
 
 FATFS SDFatFS;
 
-static wiz_NetInfo g_net_info =
-{
-    .mac = {0x00, 0x08, 0xDC, 0x12, 0x34, 0x56}, // MAC address
-    .ip = {192, 168, 1, 37},                     // IP address
-    .sn = {255, 255, 255, 0},                    // Subnet Mask
-    .gw = {192, 168, 1, 1},                     // Gateway
-    .dns = {8, 8, 8, 8},                         // DNS server
-    .dhcp = NETINFO_DHCP        
-};
+//static wiz_NetInfo g_net_info =
+//{
+//    .mac = {0x00, 0x08, 0xDC, 0x12, 0x34, 0x56}, // MAC address
+//    .ip = {192, 168, 1, 37},                     // IP address
+//    .sn = {255, 255, 255, 0},                    // Subnet Mask
+//    .gw = {192, 168, 1, 1},                     // Gateway
+//    .dns = {8, 8, 8, 8},                         // DNS server
+//    .dhcp = NETINFO_DHCP        
+//};
 
 static uint8_t g_sntp_server_ip[4] = {192, 168, 1, 61};
 
@@ -102,15 +102,15 @@ int main(int argc, char** argv) {
     wizchip_initialize();
     wizchip_check();
     
-    if (g_net_info.dhcp == NETINFO_DHCP) { // DHCP
+    if (cfg.g_net_info.dhcp == NETINFO_DHCP) { // DHCP
         printf_P(PSTR("DHCP client running\r\n"));
         DHCP_init(SOCKET_DHCP, g_ethernet_buf);
         reg_dhcp_cbfunc(wizchip_dhcp_assign, wizchip_dhcp_assign, wizchip_dhcp_conflict);
     }
     else {
-        network_initialize(g_net_info);
+        network_initialize(cfg.g_net_info);
         /* Get network information */
-        print_network_information(g_net_info);
+        print_network_information(cfg.g_net_info);
     }
     
     SNTP_init(SOCKET_SNTP, g_sntp_server_ip, TIMEZONE, g_sntp_buf);
@@ -277,17 +277,17 @@ static inline void handle_write(void) {
 }
 
 static void wizchip_dhcp_assign(void) {
-    getIPfromDHCP(g_net_info.ip);
-    getGWfromDHCP(g_net_info.gw);
-    getSNfromDHCP(g_net_info.sn);
-    getDNSfromDHCP(g_net_info.dns);
+    getIPfromDHCP(cfg.g_net_info.ip);
+    getGWfromDHCP(cfg.g_net_info.gw);
+    getSNfromDHCP(cfg.g_net_info.sn);
+    getDNSfromDHCP(cfg.g_net_info.dns);
 
-    g_net_info.dhcp = NETINFO_DHCP;
+    cfg.g_net_info.dhcp = NETINFO_DHCP;
 
     /* Network initialize */
-    network_initialize(g_net_info); // apply from DHCP
+    network_initialize(cfg.g_net_info); // apply from DHCP
 
-    print_network_information(g_net_info);
+    print_network_information(cfg.g_net_info);
     printf(" DHCP leased time : %ld seconds\r\n", getDHCPLeasetime());
 }
 
@@ -301,7 +301,7 @@ void dhcp_handle(void) {
     int32_t retval = 0;
     static uint8_t dhcp_retry = 0;
     
-    if (g_net_info.dhcp == NETINFO_DHCP) {
+    if (cfg.g_net_info.dhcp == NETINFO_DHCP) {
             retval = DHCP_run();
 
         if (retval == DHCP_IP_LEASED) {

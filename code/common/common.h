@@ -16,13 +16,11 @@
 #include <stdlib.h>
 #include <string.h>
 #include <stdio.h>
+#include "../wiznet/Ethernet/wizchip_conf.h"
 
 typedef struct {
-	uint8_t dnsip[4];
-	char graddr[51];
-	char ntpaddr[51];
-	char grname[51];
-	uint16_t grport;
+    wiz_NetInfo g_net_info;
+    char ntpaddr[51];
 	uint16_t ntp_update_interval;
 	uint8_t dht_update_interval;
 	uint16_t log_interval;

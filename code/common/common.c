@@ -13,16 +13,16 @@ cfg_t cfg;
 #define CFG_EEPROM_ADDR   0x00
 
 const cfg_t pgm_cfg PROGMEM = {
-	//dnsip
-	{8, 8, 8, 8},
-	//graddr
-	"192.168.1.2",
-	//ntpaddr
+	{
+        {0x00, 0x08, 0xDC, 0x12, 0x34, 0x56}, // MAC address
+        {192, 168, 1, 37},                     // IP address
+        {255, 255, 255, 0},                    // Subnet Mask
+        {192, 168, 1, 1},                     // Gateway
+        {8, 8, 8, 8},                         // DNS server
+        NETINFO_DHCP        
+    },
+    //ntpaddr
 	"ntp.icm.edu.pl",
-	//grname
-	"home.room",
-	//grport
-	2003,
 	//ntp_update_interval
 	360,
 	//dht_update_interval

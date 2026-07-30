@@ -20,6 +20,7 @@ static int8_t myip_service(uint8_t inout, char * params);
 static int8_t gwip_service(uint8_t inout, char * params);
 static int8_t ipmask_service(uint8_t inout, char * params);
 static int8_t dnsip_service(uint8_t inout, char * params);
+static int8_t dhcp_service(uint8_t inout, char * params);
 static int8_t ntpaddr_service(uint8_t inout, char * params);
 static int8_t save_config_service(uint8_t inout, char * params);
 static int8_t mac_service(uint8_t inout, char * params);
@@ -34,8 +35,9 @@ const cmd_t commands[CMD_CNT] PROGMEM = {
 		{"reset",		reset_service},
 		{"ip",          myip_service},
 		{"gateway",		gwip_service},
-		{"netsmask",	ipmask_service},
+		{"netmask",	ipmask_service},
 		{"dns",         dnsip_service},
+        {"dhcp",        dhcp_service},
 		{"ntp",         ntpaddr_service},						
 		{"save",        save_config_service},
 		{"mac",         mac_service},
@@ -132,39 +134,51 @@ static int8_t reset_service(uint8_t inout, char * params) {
 static int8_t myip_service(uint8_t inout, char * params) {
 
 	char temp[50];
+    
+	if (inout == SET_VALUE) {
+        if (!(parse_ip(params, cfg.g_net_info.ip))) {
+            cdc_puts_P(PSTR("Invalid IP address\r\n"));
+            return -1;
+        }
+    }
 
-	if (inout == READ_OR_EXECUTE) {
-//		snprintf_P(temp, sizeof(temp), PSTR("+ip: %i.%i.%i.%i\r\n"), myip[0], myip[1], myip[2], myip[3]);
-		cdc_puts(temp);
-		return 0;
-	}
-	else return -1;
+    snprintf_P(temp, sizeof(temp), PSTR("%i.%i.%i.%i\r\n"), cfg.g_net_info.ip[0], cfg.g_net_info.ip[1], cfg.g_net_info.ip[2], cfg.g_net_info.ip[3]);
+    cdc_puts(temp);
+    return 0;
 }
 
 
 static int8_t gwip_service(uint8_t inout, char * params) {
 	
 	char temp[50];
-	
-	if (inout == READ_OR_EXECUTE) {
-//		snprintf_P(temp, sizeof(temp), PSTR("gateway: %i.%i.%i.%i\r\n"), gwip[0], gwip[1], gwip[2], gwip[3]);
-		cdc_puts(temp);
-		return 0;
-	}
-	else return -1;
+    
+	if (inout == SET_VALUE) {
+        if (!(parse_ip(params, cfg.g_net_info.gw))) {
+            cdc_puts_P(PSTR("Invalid IP address\r\n"));
+            return -1;
+        }
+    }
+
+    snprintf_P(temp, sizeof(temp), PSTR("%i.%i.%i.%i\r\n"), cfg.g_net_info.gw[0], cfg.g_net_info.gw[1], cfg.g_net_info.gw[2], cfg.g_net_info.gw[3]);
+    cdc_puts(temp);
+    return 0;
 }
 
 
 static int8_t ipmask_service(uint8_t inout, char * params) {
 	
 	char temp[50];
+    
+	if (inout == SET_VALUE) {
+        if (!(parse_ip(params, cfg.g_net_info.sn))) {
+            cdc_puts_P(PSTR("Invalid IP address\r\n"));
+            return -1;
+        }
+    }
 		
-	if (inout == READ_OR_EXECUTE) {
-//		snprintf_P(temp, sizeof(temp), PSTR("mask: %i.%i.%i.%i\r\n"), ipmask[0], ipmask[1], ipmask[2], ipmask[3]);
-		cdc_puts(temp);
-		return 0;
-	}
-	else return -1;
+    snprintf_P(temp, sizeof(temp), PSTR("%i.%i.%i.%i\r\n"), cfg.g_net_info.sn[0], cfg.g_net_info.sn[1], cfg.g_net_info.sn[2], cfg.g_net_info.sn[3]);
+    cdc_puts(temp);
+    return 0;
 }
 
 
@@ -173,14 +187,45 @@ static int8_t dnsip_service(uint8_t inout, char * params) {
 	char temp[50];
 	
 	if (inout == SET_VALUE) {
-        if (!(parse_ip(params, cfg.dnsip))) {
-            cdc_puts_P(PSTR("INVALID IP NUMBER\r\n"));
+        if (!(parse_ip(params, cfg.g_net_info.dns))) {
+            cdc_puts_P(PSTR("Invalid IP address\r\n"));
             return -1;
         }
     }
     
-    snprintf_P(temp, sizeof(temp), PSTR("%i.%i.%i.%i\r\n"), cfg.dnsip[0], cfg.dnsip[1], cfg.dnsip[2], cfg.dnsip[3]);
+    snprintf_P(temp, sizeof(temp), PSTR("%i.%i.%i.%i\r\n"), cfg.g_net_info.dns[0], cfg.g_net_info.dns[1], cfg.g_net_info.dns[2], cfg.g_net_info.dns[3]);
     cdc_puts(temp);
+    return 0;
+}
+
+static int8_t dhcp_service(uint8_t inout, char * params) {
+	
+	char *endptr;
+    uint8_t value;
+	
+	if (inout == SET_VALUE) {
+        if (strcmp(params, "true") == 0) {
+            cfg.g_net_info.dhcp = NETINFO_DHCP;
+        }
+        else if (strcmp(params, "false") == 0) {
+            cfg.g_net_info.dhcp = NETINFO_STATIC;
+        }
+        else {
+            value = strtol(params, &endptr, 10);
+            if (*endptr != '\0') {
+                return -1;
+            }
+            else if (value == 0) {
+                cfg.g_net_info.dhcp = NETINFO_STATIC;
+            }
+            else {
+                cfg.g_net_info.dhcp = NETINFO_DHCP;
+            }
+        }
+    }
+    
+    cdc_puts_P((cfg.g_net_info.dhcp ==  NETINFO_DHCP) ? PSTR("true") : PSTR("false"));
+    cdc_puts_P(PSTR("\r\n"));
     return 0;
 }
 
@@ -212,7 +257,7 @@ static int8_t mac_service(uint8_t inout, char * params) {
 	char temp[50];
 	
 	if (inout == READ_OR_EXECUTE) {
-//		snprintf_P(temp, sizeof(temp), PSTR("mac: %.2X:%.2X:%.2X:%.2X:%.2X:%.2X\r\n"), mymac[0], mymac[1], mymac[2], mymac[3], mymac[4], mymac[5]);
+		snprintf_P(temp, sizeof(temp), PSTR("%.2X:%.2X:%.2X:%.2X:%.2X:%.2X\r\n"), cfg.g_net_info.mac[0], cfg.g_net_info.mac[1], cfg.g_net_info.mac[2], cfg.g_net_info.mac[3], cfg.g_net_info.mac[4], cfg.g_net_info.mac[5]);
 		cdc_puts(temp);
 		return 0;
 	}
