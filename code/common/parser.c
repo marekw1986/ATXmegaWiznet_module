@@ -24,6 +24,7 @@ static int8_t ipmask_service(uint8_t inout, char * params);
 static int8_t dnsip_service(uint8_t inout, char * params);
 static int8_t dhcp_service(uint8_t inout, char * params);
 static int8_t ntpaddr_service(uint8_t inout, char * params);
+static int8_t ntpintv_service(uint8_t inout, char * params);
 static int8_t save_config_service(uint8_t inout, char * params);
 static int8_t mac_service(uint8_t inout, char * params);
 static int8_t factory_service(uint8_t inout, char * params);
@@ -41,7 +42,8 @@ const cmd_t commands[CMD_CNT] PROGMEM = {
 		{"netmask",     ipmask_service},
 		{"dns",         dnsip_service},
         {"dhcp",        dhcp_service},
-		{"ntp",         ntpaddr_service},						
+		{"ntp",         ntpaddr_service},
+        {"ntpintv",     ntpintv_service},
 		{"save",        save_config_service},
 		{"mac",         mac_service},
 		{"defaults",	factory_service},
@@ -144,9 +146,12 @@ static int8_t time_service(uint8_t inout, char * params) {
     uint32_t value;
 	
 	if (inout == SET_VALUE) {
+        if (cfg.ntp_update_interval) {
+            cdc_puts_P("Setting time impossible when NTP updates are active. Set ntpintv to 0 first.");
+            return -1;
+        }
         value = strtol(params, &endptr, 10);
         if (*endptr != '\0') {
-            cdc_puts_P("Invalid timestamp\r\n");
             return -1;
         }
         rtc_set_timestamp(value);
@@ -278,6 +283,22 @@ static int8_t ntpaddr_service(uint8_t inout, char * params) {
 	return 0;
 }
 
+static int8_t ntpintv_service(uint8_t inout, char * params) {
+	if (inout == SET_VALUE) {
+		if (!params) return -1;
+        char *endptr;
+		uint32_t value = strtol(params, &endptr, 10);
+        if (*endptr != '\0') {
+            return -1;
+        }
+        cfg.ntp_update_interval = value;
+	}
+    
+    char temp[50];
+    snprintf_P(temp, sizeof(temp), PSTR("%ld\r\n"), cfg.ntp_update_interval);
+	cdc_puts(temp);
+	return 0;
+}
 
 static int8_t save_config_service(uint8_t inout, char * params) {
 	if (inout == READ_OR_EXECUTE) {
