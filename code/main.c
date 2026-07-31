@@ -34,7 +34,11 @@
 #define SOCKET_DHCP 1
 #define SOCKET_SNTP 2
 #define DHCP_RETRY_COUNT 10
-#define TIMEZONE 21      // For UTC
+
+#define RTC_VALID_EPOCH   1764539075UL   // ~2025-12-01; RTC below this = unset/invalid, bump periodically
+#define SNTP_RESYNC_MS     3600000UL     // normal resync interval: 1h
+#define SNTP_RETRY_MS        60000UL     // retry interval after failure: 1min
+#define SNTP_INPROGRESS_TIMEOUT_MS 15000UL // abort a stuck exchange after 15s
 
 //USB_ENDPOINTS(0);
 
@@ -113,7 +117,7 @@ int main(int argc, char** argv) {
         print_network_information(cfg.g_net_info);
     }
     
-    SNTP_init(SOCKET_SNTP, g_sntp_server_ip, TIMEZONE, g_sntp_buf);
+    SNTP_init(SOCKET_SNTP, g_sntp_server_ip, g_sntp_buf);
     mqtt_init();
     
     PMIC.CTRL = PMIC_LOLVLEN_bm;        //Without USB 
@@ -127,7 +131,7 @@ int main(int argc, char** argv) {
     
     while (1) {
         dhcp_handle();
-//        sntp_handle();
+        sntp_handle();
 //        mqtt_handle();
         handle_blink();
         handle_write();
@@ -332,41 +336,60 @@ void dhcp_handle(void) {
 void sntp_handle(void)
 {
     static uint32_t last_update = 0;
-    static uint8_t in_progress = 0;
-    static datetime time;
+    static uint32_t inprogress_start = 0;
+    static uint8_t  in_progress = 0;
+    static uint8_t  last_failed = 0;
+    static datetime sntp_time;           // renamed: don't shadow time.h's time()
     int8_t retval;
-
-    // Re-sync every 1 hour (3600000 ms)
-    uint8_t should_sync = ((uint32_t)(millis() - last_update) >= 3600000UL) || rtc_get_timestamp() < 1764539075;
+ 
+    uint32_t interval = last_failed ? SNTP_RETRY_MS : SNTP_RESYNC_MS;
+    uint8_t should_sync = ((uint32_t)(millis() - last_update) >= interval)
+                          || rtc_get_timestamp() < RTC_VALID_EPOCH;
+ 
     if (!in_progress && should_sync)
     {
         in_progress = 1;
-        SNTP_run(&time);   // Start SNTP (sends request)
+        inprogress_start = millis();
+        SNTP_run(&sntp_time);   // send request; result (if any) picked up below
         return;
     }
-
+ 
     if (in_progress)
     {
-        retval = SNTP_run(&time);   // continue processing
-        
+        if ((uint32_t)(millis() - inprogress_start) > SNTP_INPROGRESS_TIMEOUT_MS)
+        {
+            printf_P(PSTR("SNTP stuck, aborting\r\n"));
+            SNTP_abort();          // force-close socket + reset retry counter in sntp.c
+            last_update = millis();
+            last_failed = 1;
+            in_progress = 0;
+            return;
+        }
+ 
+        retval = SNTP_run(&sntp_time);   // continue processing
+ 
         if (retval == 1)
         {
             printf_P(PSTR("Time updated: %d-%d-%d %02d:%02d:%02d\r\n"),
-                     time.yy, time.mo, time.dd, time.hh, time.mm, time.ss);
-            
-            uint64_t timestamp = convertToUnixTimestamp(time);
+                     sntp_time.yy, sntp_time.mo, sntp_time.dd,
+                     sntp_time.hh, sntp_time.mm, sntp_time.ss);
+ 
+            uint32_t timestamp = convertToUnixTimestamp(sntp_time); // match time_t width
             printf_P(PSTR("Timestamp: %lu\r\n"), timestamp);
             rtc_set_timestamp(timestamp);
-
+ 
             last_update = millis();
+            last_failed = 0;
             in_progress = 0;
         }
         else if (retval == 0)
         {
             printf_P(PSTR("SNTP error or timeout.\r\n"));
-            last_update = millis() + 60000; // retry in 1 minute
+            last_update = millis();   // mark attempt time; interval switches to SNTP_RETRY_MS above
+            last_failed = 1;
             in_progress = 0;
         }
+        // else: still pending, poll again next loop
     }
 }
 

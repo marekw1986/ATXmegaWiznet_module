@@ -19,211 +19,25 @@ datetime Nowdatetime;
 uint8_t ntpmessage[48];
 uint8_t *data_buf;
 uint8_t NTP_SOCKET;
-uint8_t time_zone;
 uint16_t ntp_retry_cnt = 0; //counting the ntp retry number
 
-/*
-    00)UTC-12:00 Baker Island, Howland Island (both uninhabited)
-    01) UTC-11:00 American Samoa, Samoa
-    02) UTC-10:00 (Summer)French Polynesia (most), United States (Aleutian Islands, Hawaii)
-    03) UTC-09:30 Marquesas Islands
-    04) UTC-09:00 Gambier Islands;(Summer)United States (most of Alaska)
-    05) UTC-08:00 (Summer)Canada (most of British Columbia), Mexico (Baja California)
-    06) UTC-08:00 United States (California, most of Nevada, most of Oregon, Washington (state))
-    07) UTC-07:00 Mexico (Sonora), United States (Arizona); (Summer)Canada (Alberta)
-    08) UTC-07:00 Mexico (Chihuahua), United States (Colorado)
-    09) UTC-06:00 Costa Rica, El Salvador, Ecuador (Galapagos Islands), Guatemala, Honduras
-    10) UTC-06:00 Mexico (most), Nicaragua;(Summer)Canada (Manitoba, Saskatchewan), United States (Illinois, most of Texas)
-    11) UTC-05:00 Colombia, Cuba, Ecuador (continental), Haiti, Jamaica, Panama, Peru
-    12) UTC-05:00 (Summer)Canada (most of Ontario, most of Quebec)
-    13) UTC-05:00 United States (most of Florida, Georgia, Massachusetts, most of Michigan, New York, North Carolina, Ohio, Washington D.C.)
-    14) UTC-04:30 Venezuela
-    15) UTC-04:00 Bolivia, Brazil (Amazonas), Chile (continental), Dominican Republic, Canada (Nova Scotia), Paraguay,
-    16) UTC-04:00 Puerto Rico, Trinidad and Tobago
-    17) UTC-03:30 Canada (Newfoundland)
-    18) UTC-03:00 Argentina; (Summer) Brazil (Brasilia, Rio de Janeiro, Sao Paulo), most of Greenland, Uruguay
-    19) UTC-02:00 Brazil (Fernando de Noronha), South Georgia and the South Sandwich Islands
-    20) UTC-01:00 Portugal (Azores), Cape Verde
-    21) UTC&#177;00:00 Cote d'Ivoire, Faroe Islands, Ghana, Iceland, Senegal; (Summer) Ireland, Portugal (continental and Madeira)
-    22) UTC&#177;00:00 Spain (Canary Islands), Morocco, United Kingdom
-    23) UTC+01:00 Angola, Cameroon, Nigeria, Tunisia; (Summer)Albania, Algeria, Austria, Belgium, Bosnia and Herzegovina,
-    24) UTC+01:00 Spain (continental), Croatia, Czech Republic, Denmark, Germany, Hungary, Italy, Kinshasa, Kosovo,
-    25) UTC+01:00 Macedonia, France (metropolitan), the Netherlands, Norway, Poland, Serbia, Slovakia, Slovenia, Sweden, Switzerland
-    26) UTC+02:00 Libya, Egypt, Malawi, Mozambique, South Africa, Zambia, Zimbabwe, (Summer)Bulgaria, Cyprus, Estonia,
-    27) UTC+02:00 Finland, Greece, Israel, Jordan, Latvia, Lebanon, Lithuania, Moldova, Palestine, Romania, Syria, Turkey, Ukraine
-    28) UTC+03:00 Belarus, Djibouti, Eritrea, Ethiopia, Iraq, Kenya, Madagascar, Russia (Kaliningrad Oblast), Saudi Arabia,
-    29) UTC+03:00 South Sudan, Sudan, Somalia, South Sudan, Tanzania, Uganda, Yemen
-    30) UTC+03:30 (Summer)Iran
-    31) UTC+04:00 Armenia, Azerbaijan, Georgia, Mauritius, Oman, Russia (European), Seychelles, United Arab Emirates
-    32) UTC+04:30 Afghanistan
-    33) UTC+05:00 Kazakhstan (West), Maldives, Pakistan, Uzbekistan
-    34) UTC+05:30 India, Sri Lanka
-    35) UTC+05:45 Nepal
-    36) UTC+06:00 Kazakhstan (most), Bangladesh, Russia (Ural: Sverdlovsk Oblast, Chelyabinsk Oblast)
-    37) UTC+06:30 Cocos Islands, Myanmar
-    38) UTC+07:00 Jakarta, Russia (Novosibirsk Oblast), Thailand, Vietnam
-    39) UTC+08:00 China, Hong Kong, Russia (Krasnoyarsk Krai), Malaysia, Philippines, Singapore, Taiwan, most of Mongolia, Western Australia
-    40) UTC+09:00 Korea, East Timor, Russia (Irkutsk Oblast), Japan
-    41) UTC+09:30 Australia (Northern Territory);(Summer)Australia (South Australia))
-    42) UTC+10:00 Russia (Zabaykalsky Krai); (Summer)Australia (New South Wales, Queensland, Tasmania, Victoria)
-    43) UTC+10:30 Lord Howe Island
-    44) UTC+11:00 New Caledonia, Russia (Primorsky Krai), Solomon Islands
-    45) UTC+11:30 Norfolk Island
-    46) UTC+12:00 Fiji, Russia (Kamchatka Krai);(Summer)New Zealand
-    47) UTC+12:45 (Summer)New Zealand
-    48) UTC+13:00 Tonga
-    49) UTC+14:00 Kiribati (Line Islands)
-*/
 void get_seconds_from_ntp_server(uint8_t *buf, uint16_t idx) {
     tstamp seconds = 0;
     uint8_t i = 0;
     for (i = 0; i < 4; i++) {
         seconds = (seconds << 8) | buf[idx + i];
     }
-    switch (time_zone) {
-    case 0:
-        seconds -=  12UL * 3600UL;
-        break;
-    case 1:
-        seconds -=  11UL * 3600UL;
-        break;
-    case 2:
-        seconds -=  10UL * 3600UL;
-        break;
-    case 3:
-        seconds -= (9UL * 3600UL + 30UL * 60UL);
-        break;
-    case 4:
-        seconds -=  9UL * 3600UL;
-        break;
-    case 5:
-    case 6:
-        seconds -=  8UL * 3600UL;
-        break;
-    case 7:
-    case 8:
-        seconds -=  7UL * 3600UL;
-        break;
-    case 9:
-    case 10:
-        seconds -=  6UL * 3600UL;
-        break;
-    case 11:
-    case 12:
-    case 13:
-        seconds -= 5UL * 3600UL;
-        break;
-    case 14:
-        seconds -= (4UL * 3600UL + 30UL * 60UL);
-        break;
-    case 15:
-    case 16:
-        seconds -=  4UL * 3600UL;
-        break;
-    case 17:
-        seconds -= (3UL * 3600UL + 30UL * 60UL);
-        break;
-    case 18:
-        seconds -=  3UL * 3600UL;
-        break;
-    case 19:
-        seconds -=  2UL * 3600UL;
-        break;
-    case 20:
-        seconds -=  1UL * 3600UL;
-        break;
-    case 21:                            //�?
-    case 22:
-        break;
-    case 23:
-    case 24:
-    case 25:
-        seconds +=  1UL * 3600UL;
-        break;
-    case 26:
-    case 27:
-        seconds +=  2UL * 3600UL;
-        break;
-    case 28:
-    case 29:
-        seconds +=  3UL * 3600UL;
-        break;
-    case 30:
-        seconds += (3UL * 3600UL + 30UL * 60UL);
-        break;
-    case 31:
-        seconds +=  4UL * 3600UL;
-        break;
-    case 32:
-        seconds += (4UL * 3600UL + 30UL * 60UL);
-        break;
-    case 33:
-        seconds +=  5UL * 3600UL;
-        break;
-    case 34:
-        seconds += (5UL * 3600UL + 30UL * 60UL);
-        break;
-    case 35:
-        seconds += (5UL * 3600UL + 45UL * 60UL);
-        break;
-    case 36:
-        seconds +=  6UL * 3600UL;
-        break;
-    case 37:
-        seconds += (6UL * 3600UL + 30UL * 60UL);
-        break;
-    case 38:
-        seconds +=  7UL * 3600UL;
-        break;
-    case 39:
-        seconds +=  8UL * 3600UL;
-        break;
-    case 40:
-        seconds +=  9UL * 3600UL;
-        break;
-    case 41:
-        seconds += (9UL * 3600UL + 30UL * 60UL);
-        break;
-    case 42:
-        seconds +=  10UL * 3600UL;
-        break;
-    case 43:
-        seconds += (10UL * 3600UL + 30UL * 60UL);
-        break;
-    case 44:
-        seconds +=  11UL * 3600UL;
-        break;
-    case 45:
-        seconds += (11UL * 3600UL + 30UL * 60UL);
-        break;
-    case 46:
-        seconds +=  12UL * 3600UL;
-        break;
-    case 47:
-        seconds += (12UL * 3600UL + 45UL * 60UL);
-        break;
-    case 48:
-        seconds +=  13UL * 3600UL;
-        break;
-    case 49:
-        seconds +=  14UL * 3600UL;
-        break;
-
-    }
-
-    //calculation for date
+    // NTP timestamp is already UTC ? no offset applied, RTC runs in UTC.
     calcdatetime(seconds);
 }
 
-void SNTP_init(uint8_t s, uint8_t *ntp_server, uint8_t tz, uint8_t *buf) {
+void SNTP_init(uint8_t s, uint8_t *ntp_server, uint8_t *buf) {
     NTP_SOCKET = s;
 
     NTPformat.dstaddr[0] = ntp_server[0];
     NTPformat.dstaddr[1] = ntp_server[1];
     NTPformat.dstaddr[2] = ntp_server[2];
     NTPformat.dstaddr[3] = ntp_server[3];
-
-    time_zone = tz;
 
     data_buf = buf;
 
@@ -289,40 +103,28 @@ int8_t SNTP_run(datetime *time) {
 
         if (ntp_retry_cnt < 0xFFFF) {
             if (ntp_retry_cnt == 0) { //first send request, no need to wait
-#if 1
-                // 20231016 taylor//teddy 240122
-#if ((_WIZCHIP_ == 6100) || (_WIZCHIP_ == 6300))
+                #if ((_WIZCHIP_ == 6100) || (_WIZCHIP_ == 6300))
                 sendto(NTP_SOCKET, ntpmessage, sizeof(ntpmessage), NTPformat.dstaddr, ntp_port, 4);
-#else
+                #else
                 sendto(NTP_SOCKET, ntpmessage, sizeof(ntpmessage), NTPformat.dstaddr, ntp_port);
-#endif
-#else
+                #endif
+            } else if ((ntp_retry_cnt % 0xFFF) == 0) { //wait time
+                #if ((_WIZCHIP_ == 6100) || (_WIZCHIP_ == 6300))
+                sendto(NTP_SOCKET, ntpmessage, sizeof(ntpmessage), NTPformat.dstaddr, ntp_port, 4);
+                #else
                 sendto(NTP_SOCKET, ntpmessage, sizeof(ntpmessage), NTPformat.dstaddr, ntp_port);
-#endif
-                ntp_retry_cnt++;
-            } else { // send request again? it should wait for a while
-                if ((ntp_retry_cnt % 0xFFF) == 0) { //wait time
-#if 1
-                    // 20231016 taylor//teddy 240122
-#if ((_WIZCHIP_ == 6100) || (_WIZCHIP_ == 6300))
-                    sendto(NTP_SOCKET, ntpmessage, sizeof(ntpmessage), NTPformat.dstaddr, ntp_port, 4);
-#else
-                    sendto(NTP_SOCKET, ntpmessage, sizeof(ntpmessage), NTPformat.dstaddr, ntp_port);
-#endif
-#else
-                    sendto(NTP_SOCKET, ntpmessage, sizeof(ntpmessage), NTPformat.dstaddr, ntp_port);
-#endif
-#ifdef _SNTP_DEBUG_
-                    printf("ntp retry: %d\r\n", ntp_retry_cnt);
-#endif
-                    ntp_retry_cnt++;
-                }
+                #endif
+
+                #ifdef _SNTP_DEBUG_
+                printf("ntp retry: %d\r\n", ntp_retry_cnt);
+                #endif
             }
+            ntp_retry_cnt++;
         } else { //ntp retry fail
             ntp_retry_cnt = 0;
-#ifdef _SNTP_DEBUG_
+            #ifdef _SNTP_DEBUG_
             printf("ntp retry failed!\r\n");
-#endif
+            #endif
             close(NTP_SOCKET);
         }
         break;
@@ -469,4 +271,9 @@ tstamp changedatetime_to_seconds(void) {
     seconds += Nowdatetime.hh * 3600; //hour
 
     return seconds;
+}
+
+void SNTP_abort(void) {
+    close(NTP_SOCKET);
+    ntp_retry_cnt = 0;
 }
