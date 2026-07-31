@@ -11,8 +11,12 @@
 
 #include "sntp.h"
 #include "socket.h"
+#include "../time/my_time.h"
 
 #define _SNTP_DEBUG_
+
+#define NTP_RETRY_INTERVAL_MS   2000UL   // real wait between resends
+#define NTP_MAX_RETRIES         8        // give up after N resends
 
 ntpformat NTPformat;
 datetime Nowdatetime;
@@ -20,6 +24,7 @@ uint8_t ntpmessage[48];
 uint8_t *data_buf;
 uint8_t NTP_SOCKET;
 uint16_t ntp_retry_cnt = 0; //counting the ntp retry number
+static uint32_t ntp_next_retry_ms = 0;
 
 void get_seconds_from_ntp_server(uint8_t *buf, uint16_t idx) {
     tstamp seconds = 0;
@@ -60,33 +65,28 @@ void SNTP_init(uint8_t s, uint8_t *ntp_server, uint8_t *buf) {
     memcpy(ntpmessage, (void const*)(&Flag), 1);
 }
 
+// Return value:
+//   1  - success, *time populated
+//   0  - still pending, call again
+//  -1  - exhausted NTP_MAX_RETRIES with no reply, socket closed, give up
 int8_t SNTP_run(datetime *time) {
     uint16_t RSR_len;
     uint32_t destip = 0;
     uint16_t destport;
-    uint16_t startindex = 40; //last 8-byte of data_buf[size is 48 byte] is xmt, so the startindex should be 40
-#if 1
-    // 20231019 taylor
+    uint16_t startindex = 40;
     uint8_t addr_len;
-#endif
 
     switch (getSn_SR(NTP_SOCKET)) {
     case SOCK_UDP:
         if ((RSR_len = getSn_RX_RSR(NTP_SOCKET)) > 0) {
             if (RSR_len > MAX_SNTP_BUF_SIZE) {
-                RSR_len = MAX_SNTP_BUF_SIZE;    // if Rx data size is lager than TX_RX_MAX_BUF_SIZE
+                RSR_len = MAX_SNTP_BUF_SIZE;
             }
-#if 1
-            // 20231019 taylor//teddy 240122
 #if ((_WIZCHIP_ == 6100) || (_WIZCHIP_ == 6300))
             recvfrom(NTP_SOCKET, data_buf, RSR_len, (uint8_t *)&destip, &destport, &addr_len);
 #else
             recvfrom(NTP_SOCKET, data_buf, RSR_len, (uint8_t *)&destip, &destport);
 #endif
-#else
-            recvfrom(NTP_SOCKET, data_buf, RSR_len, (uint8_t *)&destip, &destport);
-#endif
-
             get_seconds_from_ntp_server(data_buf, startindex);
             time->yy = Nowdatetime.yy;
             time->mo = Nowdatetime.mo;
@@ -97,43 +97,43 @@ int8_t SNTP_run(datetime *time) {
 
             ntp_retry_cnt = 0;
             close(NTP_SOCKET);
-
             return 1;
         }
 
-        if (ntp_retry_cnt < 0xFFFF) {
-            if (ntp_retry_cnt == 0) { //first send request, no need to wait
-                #if ((_WIZCHIP_ == 6100) || (_WIZCHIP_ == 6300))
-                sendto(NTP_SOCKET, ntpmessage, sizeof(ntpmessage), NTPformat.dstaddr, ntp_port, 4);
-                #else
-                sendto(NTP_SOCKET, ntpmessage, sizeof(ntpmessage), NTPformat.dstaddr, ntp_port);
-                #endif
-            } else if ((ntp_retry_cnt % 0xFFF) == 0) { //wait time
-                #if ((_WIZCHIP_ == 6100) || (_WIZCHIP_ == 6300))
-                sendto(NTP_SOCKET, ntpmessage, sizeof(ntpmessage), NTPformat.dstaddr, ntp_port, 4);
-                #else
-                sendto(NTP_SOCKET, ntpmessage, sizeof(ntpmessage), NTPformat.dstaddr, ntp_port);
-                #endif
-
-                #ifdef _SNTP_DEBUG_
-                printf("ntp retry: %d\r\n", ntp_retry_cnt);
-                #endif
-            }
+        if (ntp_retry_cnt == 0) {                       // first send, immediate
+#if ((_WIZCHIP_ == 6100) || (_WIZCHIP_ == 6300))
+            sendto(NTP_SOCKET, ntpmessage, sizeof(ntpmessage), NTPformat.dstaddr, ntp_port, 4);
+#else
+            sendto(NTP_SOCKET, ntpmessage, sizeof(ntpmessage), NTPformat.dstaddr, ntp_port);
+#endif
             ntp_retry_cnt++;
-        } else { //ntp retry fail
+            ntp_next_retry_ms = millis() + NTP_RETRY_INTERVAL_MS;
+        } else if (ntp_retry_cnt < NTP_MAX_RETRIES) {
+            if ((int32_t)(millis() - ntp_next_retry_ms) >= 0) {   // real elapsed-time gate
+#if ((_WIZCHIP_ == 6100) || (_WIZCHIP_ == 6300))
+                sendto(NTP_SOCKET, ntpmessage, sizeof(ntpmessage), NTPformat.dstaddr, ntp_port, 4);
+#else
+                sendto(NTP_SOCKET, ntpmessage, sizeof(ntpmessage), NTPformat.dstaddr, ntp_port);
+#endif
+#ifdef _SNTP_DEBUG_
+                printf("ntp retry: %u\r\n", ntp_retry_cnt);
+#endif
+                ntp_retry_cnt++;
+                ntp_next_retry_ms = millis() + NTP_RETRY_INTERVAL_MS;
+            }
+        } else {                                          // exhausted real retries
             ntp_retry_cnt = 0;
-            #ifdef _SNTP_DEBUG_
+#ifdef _SNTP_DEBUG_
             printf("ntp retry failed!\r\n");
-            #endif
+#endif
             close(NTP_SOCKET);
+            return -1;    // distinct from 0 (pending) ? caller can tell "gave up" from "still waiting"
         }
         break;
     case SOCK_CLOSED:
         socket(NTP_SOCKET, Sn_MR_UDP, ntp_port, 0);
         break;
     }
-    // Return value
-    // 0 - failed / 1 - success
     return 0;
 }
 

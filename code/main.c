@@ -36,23 +36,14 @@
 #define DHCP_RETRY_COUNT 10
 
 #define RTC_VALID_EPOCH   1764539075UL   // ~2025-12-01; RTC below this = unset/invalid, bump periodically
-#define SNTP_RESYNC_MS     3600000UL     // normal resync interval: 1h
-#define SNTP_RETRY_MS        60000UL     // retry interval after failure: 1min
+#define SNTP_RETRY_S            60UL     // retry interval after a failed sync attempt, seconds
 #define SNTP_INPROGRESS_TIMEOUT_MS 15000UL // abort a stuck exchange after 15s
-
-//USB_ENDPOINTS(0);
+// Generous backstop only ? normal "no reply after max retries" now comes
+// back from SNTP_run() as retval == -1 and is handled without this firing.
+// This exists purely for pathological hangs (stuck socket/SPI API).
+#define SNTP_WATCHDOG_S         60UL
 
 FATFS SDFatFS;
-
-//static wiz_NetInfo g_net_info =
-//{
-//    .mac = {0x00, 0x08, 0xDC, 0x12, 0x34, 0x56}, // MAC address
-//    .ip = {192, 168, 1, 37},                     // IP address
-//    .sn = {255, 255, 255, 0},                    // Subnet Mask
-//    .gw = {192, 168, 1, 1},                     // Gateway
-//    .dns = {8, 8, 8, 8},                         // DNS server
-//    .dhcp = NETINFO_DHCP        
-//};
 
 static uint8_t g_sntp_server_ip[4] = {192, 168, 1, 61};
 
@@ -75,9 +66,6 @@ static FILE mystdout = FDEV_SETUP_STREAM (uart_putchar, NULL, _FDEV_SETUP_WRITE)
 static void wizchip_dhcp_assign(void);
 static void wizchip_dhcp_conflict(void);
 
-/*
- * 
- */
 int main(int argc, char** argv) {
     FRESULT res;
     static uint32_t watchdog_timer = 0;
@@ -341,56 +329,65 @@ void sntp_handle(void)
     static uint8_t  last_failed = 0;
     static datetime sntp_time;           // renamed: don't shadow time.h's time()
     int8_t retval;
+    uint32_t now = get_uptime();         // seconds since boot
  
-    uint32_t interval = last_failed ? SNTP_RETRY_MS : SNTP_RESYNC_MS;
-    uint8_t should_sync = ((uint32_t)(millis() - last_update) >= interval)
-                          || rtc_get_timestamp() < RTC_VALID_EPOCH;
- 
-    if (!in_progress && should_sync)
+    if (!in_progress)
     {
-        in_progress = 1;
-        inprogress_start = millis();
-        SNTP_run(&sntp_time);   // send request; result (if any) picked up below
+        if (cfg.ntp_update_interval == 0)
+        {
+            return;   // NTP updates disabled; nothing in flight, nothing to do
+        }
+ 
+        uint32_t interval = last_failed ? SNTP_RETRY_S : (uint32_t)cfg.ntp_update_interval;
+        uint8_t should_sync = ((uint32_t)(now - last_update) >= interval)
+                              || rtc_get_timestamp() < RTC_VALID_EPOCH;
+ 
+        if (should_sync)
+        {
+            in_progress = 1;
+            inprogress_start = now;
+            SNTP_run(&sntp_time);   // send request; result (if any) picked up below
+        }
         return;
     }
  
-    if (in_progress)
+    // in_progress == 1: let an already-started exchange finish or time out,
+    // even if cfg.ntp_update_interval was changed to 0 in the meantime ?
+    // otherwise we'd leak a socket in a half-open state.
+    if ((uint32_t)(now - inprogress_start) > SNTP_WATCHDOG_S)
     {
-        if ((uint32_t)(millis() - inprogress_start) > SNTP_INPROGRESS_TIMEOUT_MS)
-        {
-            printf_P(PSTR("SNTP stuck, aborting\r\n"));
-            SNTP_abort();          // force-close socket + reset retry counter in sntp.c
-            last_update = millis();
-            last_failed = 1;
-            in_progress = 0;
-            return;
-        }
- 
-        retval = SNTP_run(&sntp_time);   // continue processing
- 
-        if (retval == 1)
-        {
-            printf_P(PSTR("Time updated: %d-%d-%d %02d:%02d:%02d\r\n"),
-                     sntp_time.yy, sntp_time.mo, sntp_time.dd,
-                     sntp_time.hh, sntp_time.mm, sntp_time.ss);
- 
-            uint32_t timestamp = convertToUnixTimestamp(sntp_time); // match time_t width
-            printf_P(PSTR("Timestamp: %lu\r\n"), timestamp);
-            rtc_set_timestamp(timestamp);
- 
-            last_update = millis();
-            last_failed = 0;
-            in_progress = 0;
-        }
-        else if (retval == 0)
-        {
-            printf_P(PSTR("SNTP error or timeout.\r\n"));
-            last_update = millis();   // mark attempt time; interval switches to SNTP_RETRY_MS above
-            last_failed = 1;
-            in_progress = 0;
-        }
-        // else: still pending, poll again next loop
+        printf_P(PSTR("SNTP watchdog: forcing abort\r\n"));
+        SNTP_abort();          // force-close socket + reset retry counter in sntp.c
+        last_update = now;
+        last_failed = 1;
+        in_progress = 0;
+        return;
     }
+ 
+    retval = SNTP_run(&sntp_time);   // continue processing
+ 
+    if (retval == 1)
+    {
+        uint32_t timestamp = convertToUnixTimestamp(sntp_time); // match time_t width
+        printf_P(PSTR("Time updated: %d-%d-%d %02d:%02d:%02d -> %lu\r\n"),
+                 sntp_time.yy, sntp_time.mo, sntp_time.dd,
+                 sntp_time.hh, sntp_time.mm, sntp_time.ss, timestamp);
+        rtc_set_timestamp(timestamp);
+ 
+        last_update = now;
+        last_failed = 0;
+        in_progress = 0;
+    }
+    else if (retval < 0)
+    {
+        // SNTP_run() exhausted its internal retry budget (NTP_MAX_RETRIES)
+        // and gave up cleanly ? a real failure, distinct from "still pending".
+        printf_P(PSTR("SNTP failed after max retries\r\n"));
+        last_update = now;
+        last_failed = 1;
+        in_progress = 0;
+    }
+    // retval == 0: still pending this attempt, poll again next loop
 }
 
 time_t convertToUnixTimestamp(datetime t) {

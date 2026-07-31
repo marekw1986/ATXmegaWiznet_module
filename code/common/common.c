@@ -24,7 +24,7 @@ const cfg_t pgm_cfg PROGMEM = {
     //ntpaddr
 	"ntp.icm.edu.pl",
 	//ntp_update_interval
-	360,
+	3600,
 	//dht_update_interval
 	5,
 	//log_interval

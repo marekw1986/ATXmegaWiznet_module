@@ -26,15 +26,8 @@ typedef struct {
 	uint16_t log_interval;
 } cfg_t;
 
-extern uint8_t mymac[6];
-extern uint8_t myip[4];
-extern uint8_t ipmask[4];
-extern uint8_t gwip[4];
-
 
 extern cfg_t cfg;
-
-//extern cfg_t eeprom_cfg EEMEM;
 
 extern const cfg_t pgm_cfg PROGMEM;
 
