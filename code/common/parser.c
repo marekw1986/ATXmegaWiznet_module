@@ -147,7 +147,7 @@ static int8_t time_service(uint8_t inout, char * params) {
 	
 	if (inout == SET_VALUE) {
         if (cfg.ntp_update_interval) {
-            cdc_puts_P("Setting time impossible when NTP updates are active. Set ntpintv to 0 first.");
+            cdc_puts_P(PSTR("Setting time impossible when NTP updates are active. Set ntpintv to 0 first.\r\n"));
             return -1;
         }
         value = strtol(params, &endptr, 10);
@@ -295,7 +295,7 @@ static int8_t ntpintv_service(uint8_t inout, char * params) {
 	}
     
     char temp[50];
-    snprintf_P(temp, sizeof(temp), PSTR("%ld\r\n"), cfg.ntp_update_interval);
+    snprintf_P(temp, sizeof(temp), PSTR("%u\r\n"), cfg.ntp_update_interval);
 	cdc_puts(temp);
 	return 0;
 }
