@@ -27,7 +27,7 @@ static uint8_t mqtt_sendbuf[1024];
 static uint8_t mqtt_recvbuf[1024];
 
 void mqtt_init(void) {
-    MqttNetInit(&net);
+    MqttClientNetInit(&net);
     MqttClient_Init(
         &client,
         &net,

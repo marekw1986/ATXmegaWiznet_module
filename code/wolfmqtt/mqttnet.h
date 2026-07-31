@@ -8,7 +8,7 @@ extern "C" {
 #endif
 
 void mqtt_init(void);
-int MqttNetInit(MqttNet* net);
+int MqttClientNetInit(MqttNet* net);
     
 #ifdef	__cplusplus
 }

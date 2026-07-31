@@ -12,6 +12,7 @@
 extern "C" {
 #endif
 
+void mqtt_init(void);
 void mqtt_handle(void);
 
 
