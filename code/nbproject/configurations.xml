@@ -26,6 +26,7 @@
         <itemPath>common/iar.h</itemPath>
         <itemPath>common/parser.h</itemPath>
         <itemPath>common/common.h</itemPath>
+        <itemPath>common/sntp.h</itemPath>
       </logicalFolder>
       <logicalFolder name="f2" displayName="FATFS" projectFiles="true">
         <itemPath>fatfs/diskio.h</itemPath>
@@ -61,9 +62,6 @@
         <logicalFolder name="f2" displayName="Internet" projectFiles="true">
           <logicalFolder name="f2" displayName="DHCP" projectFiles="true">
             <itemPath>wiznet/Internet/DHCP/dhcp.h</itemPath>
-          </logicalFolder>
-          <logicalFolder name="f3" displayName="SNTP" projectFiles="true">
-            <itemPath>wiznet/Internet/SNTP/sntp.h</itemPath>
           </logicalFolder>
         </logicalFolder>
       </logicalFolder>
@@ -103,6 +101,7 @@
       <logicalFolder name="f7" displayName="COMMON" projectFiles="true">
         <itemPath>common/parser.c</itemPath>
         <itemPath>common/common.c</itemPath>
+        <itemPath>common/sntp.c</itemPath>
       </logicalFolder>
       <logicalFolder name="f2" displayName="FATFS" projectFiles="true">
         <itemPath>fatfs/ff.c</itemPath>
@@ -133,9 +132,6 @@
         <logicalFolder name="f2" displayName="Internet" projectFiles="true">
           <logicalFolder name="f2" displayName="DHCP" projectFiles="true">
             <itemPath>wiznet/Internet/DHCP/dhcp.c</itemPath>
-          </logicalFolder>
-          <logicalFolder name="f3" displayName="SNTP" projectFiles="true">
-            <itemPath>wiznet/Internet/SNTP/sntp.c</itemPath>
           </logicalFolder>
         </logicalFolder>
       </logicalFolder>

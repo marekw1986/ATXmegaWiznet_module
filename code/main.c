@@ -24,7 +24,7 @@
 #include "wiznet/Internet/MQTT/mqtt_interface.h"
 #include "wiznet/Internet/MQTT/MQTTClient.h"
 #include "wiznet/Internet/DHCP/dhcp.h"
-#include "wiznet/Internet/SNTP/sntp.h"
+#include "common/sntp.h"
 #include "hamqtt.h"
 #include "wolfmqtt/mqtt_client.h"
 #include "usb_cdc/cdc.h"

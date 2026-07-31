@@ -51,17 +51,17 @@ OBJECTDIR=build/${CND_CONF}/${IMAGE_TYPE}
 DISTDIR=dist/${CND_CONF}/${IMAGE_TYPE}
 
 # Source Files Quoted if spaced
-SOURCEFILES_QUOTED_IF_SPACED=clock/sysclk.c common/parser.c fatfs/ff.c fatfs/ffsystem.c fatfs/ffunicode.c fatfs/sd.c fatfs/diskio.c nvm/nvm.c nvm/nvm_asm.s usb_cdc/udc.c usb_cdc/udi_cdc.c usb_cdc/udi_cdc_desc.c usb_cdc/usb_device.c usb_cdc/cdc.c wiznet/Ethernet/W5100/w5100.c wiznet/Ethernet/socket.c wiznet/Ethernet/wizchip_conf.c wiznet/Internet/DHCP/dhcp.c wiznet/Internet/SNTP/sntp.c wolfmqtt/mqtt_client.c wolfmqtt/mqtt_sn_client.c wolfmqtt/mqtt_sn_packet.c wolfmqtt/mqtt_socket.c wolfmqtt/mqtt_packet.c wolfmqtt/mqttnet.c main.c wdt_driver.c wizchip_spi.c hamqtt.c time/my_time.c common/common.c
+SOURCEFILES_QUOTED_IF_SPACED=clock/sysclk.c common/parser.c common/common.c fatfs/ff.c fatfs/ffsystem.c fatfs/ffunicode.c fatfs/sd.c fatfs/diskio.c nvm/nvm.c nvm/nvm_asm.s usb_cdc/udc.c usb_cdc/udi_cdc.c usb_cdc/udi_cdc_desc.c usb_cdc/usb_device.c usb_cdc/cdc.c wiznet/Ethernet/W5100/w5100.c wiznet/Ethernet/socket.c wiznet/Ethernet/wizchip_conf.c wiznet/Internet/DHCP/dhcp.c wolfmqtt/mqtt_client.c wolfmqtt/mqtt_sn_client.c wolfmqtt/mqtt_sn_packet.c wolfmqtt/mqtt_socket.c wolfmqtt/mqtt_packet.c wolfmqtt/mqttnet.c main.c wdt_driver.c wizchip_spi.c hamqtt.c time/my_time.c common/sntp.c
 
 # Object Files Quoted if spaced
-OBJECTFILES_QUOTED_IF_SPACED=${OBJECTDIR}/clock/sysclk.o ${OBJECTDIR}/common/parser.o ${OBJECTDIR}/fatfs/ff.o ${OBJECTDIR}/fatfs/ffsystem.o ${OBJECTDIR}/fatfs/ffunicode.o ${OBJECTDIR}/fatfs/sd.o ${OBJECTDIR}/fatfs/diskio.o ${OBJECTDIR}/nvm/nvm.o ${OBJECTDIR}/nvm/nvm_asm.o ${OBJECTDIR}/usb_cdc/udc.o ${OBJECTDIR}/usb_cdc/udi_cdc.o ${OBJECTDIR}/usb_cdc/udi_cdc_desc.o ${OBJECTDIR}/usb_cdc/usb_device.o ${OBJECTDIR}/usb_cdc/cdc.o ${OBJECTDIR}/wiznet/Ethernet/W5100/w5100.o ${OBJECTDIR}/wiznet/Ethernet/socket.o ${OBJECTDIR}/wiznet/Ethernet/wizchip_conf.o ${OBJECTDIR}/wiznet/Internet/DHCP/dhcp.o ${OBJECTDIR}/wiznet/Internet/SNTP/sntp.o ${OBJECTDIR}/wolfmqtt/mqtt_client.o ${OBJECTDIR}/wolfmqtt/mqtt_sn_client.o ${OBJECTDIR}/wolfmqtt/mqtt_sn_packet.o ${OBJECTDIR}/wolfmqtt/mqtt_socket.o ${OBJECTDIR}/wolfmqtt/mqtt_packet.o ${OBJECTDIR}/wolfmqtt/mqttnet.o ${OBJECTDIR}/main.o ${OBJECTDIR}/wdt_driver.o ${OBJECTDIR}/wizchip_spi.o ${OBJECTDIR}/hamqtt.o ${OBJECTDIR}/time/my_time.o ${OBJECTDIR}/common/common.o
-POSSIBLE_DEPFILES=${OBJECTDIR}/clock/sysclk.o.d ${OBJECTDIR}/common/parser.o.d ${OBJECTDIR}/fatfs/ff.o.d ${OBJECTDIR}/fatfs/ffsystem.o.d ${OBJECTDIR}/fatfs/ffunicode.o.d ${OBJECTDIR}/fatfs/sd.o.d ${OBJECTDIR}/fatfs/diskio.o.d ${OBJECTDIR}/nvm/nvm.o.d ${OBJECTDIR}/nvm/nvm_asm.o.d ${OBJECTDIR}/usb_cdc/udc.o.d ${OBJECTDIR}/usb_cdc/udi_cdc.o.d ${OBJECTDIR}/usb_cdc/udi_cdc_desc.o.d ${OBJECTDIR}/usb_cdc/usb_device.o.d ${OBJECTDIR}/usb_cdc/cdc.o.d ${OBJECTDIR}/wiznet/Ethernet/W5100/w5100.o.d ${OBJECTDIR}/wiznet/Ethernet/socket.o.d ${OBJECTDIR}/wiznet/Ethernet/wizchip_conf.o.d ${OBJECTDIR}/wiznet/Internet/DHCP/dhcp.o.d ${OBJECTDIR}/wiznet/Internet/SNTP/sntp.o.d ${OBJECTDIR}/wolfmqtt/mqtt_client.o.d ${OBJECTDIR}/wolfmqtt/mqtt_sn_client.o.d ${OBJECTDIR}/wolfmqtt/mqtt_sn_packet.o.d ${OBJECTDIR}/wolfmqtt/mqtt_socket.o.d ${OBJECTDIR}/wolfmqtt/mqtt_packet.o.d ${OBJECTDIR}/wolfmqtt/mqttnet.o.d ${OBJECTDIR}/main.o.d ${OBJECTDIR}/wdt_driver.o.d ${OBJECTDIR}/wizchip_spi.o.d ${OBJECTDIR}/hamqtt.o.d ${OBJECTDIR}/time/my_time.o.d ${OBJECTDIR}/common/common.o.d
+OBJECTFILES_QUOTED_IF_SPACED=${OBJECTDIR}/clock/sysclk.o ${OBJECTDIR}/common/parser.o ${OBJECTDIR}/common/common.o ${OBJECTDIR}/fatfs/ff.o ${OBJECTDIR}/fatfs/ffsystem.o ${OBJECTDIR}/fatfs/ffunicode.o ${OBJECTDIR}/fatfs/sd.o ${OBJECTDIR}/fatfs/diskio.o ${OBJECTDIR}/nvm/nvm.o ${OBJECTDIR}/nvm/nvm_asm.o ${OBJECTDIR}/usb_cdc/udc.o ${OBJECTDIR}/usb_cdc/udi_cdc.o ${OBJECTDIR}/usb_cdc/udi_cdc_desc.o ${OBJECTDIR}/usb_cdc/usb_device.o ${OBJECTDIR}/usb_cdc/cdc.o ${OBJECTDIR}/wiznet/Ethernet/W5100/w5100.o ${OBJECTDIR}/wiznet/Ethernet/socket.o ${OBJECTDIR}/wiznet/Ethernet/wizchip_conf.o ${OBJECTDIR}/wiznet/Internet/DHCP/dhcp.o ${OBJECTDIR}/wolfmqtt/mqtt_client.o ${OBJECTDIR}/wolfmqtt/mqtt_sn_client.o ${OBJECTDIR}/wolfmqtt/mqtt_sn_packet.o ${OBJECTDIR}/wolfmqtt/mqtt_socket.o ${OBJECTDIR}/wolfmqtt/mqtt_packet.o ${OBJECTDIR}/wolfmqtt/mqttnet.o ${OBJECTDIR}/main.o ${OBJECTDIR}/wdt_driver.o ${OBJECTDIR}/wizchip_spi.o ${OBJECTDIR}/hamqtt.o ${OBJECTDIR}/time/my_time.o ${OBJECTDIR}/common/sntp.o
+POSSIBLE_DEPFILES=${OBJECTDIR}/clock/sysclk.o.d ${OBJECTDIR}/common/parser.o.d ${OBJECTDIR}/common/common.o.d ${OBJECTDIR}/fatfs/ff.o.d ${OBJECTDIR}/fatfs/ffsystem.o.d ${OBJECTDIR}/fatfs/ffunicode.o.d ${OBJECTDIR}/fatfs/sd.o.d ${OBJECTDIR}/fatfs/diskio.o.d ${OBJECTDIR}/nvm/nvm.o.d ${OBJECTDIR}/nvm/nvm_asm.o.d ${OBJECTDIR}/usb_cdc/udc.o.d ${OBJECTDIR}/usb_cdc/udi_cdc.o.d ${OBJECTDIR}/usb_cdc/udi_cdc_desc.o.d ${OBJECTDIR}/usb_cdc/usb_device.o.d ${OBJECTDIR}/usb_cdc/cdc.o.d ${OBJECTDIR}/wiznet/Ethernet/W5100/w5100.o.d ${OBJECTDIR}/wiznet/Ethernet/socket.o.d ${OBJECTDIR}/wiznet/Ethernet/wizchip_conf.o.d ${OBJECTDIR}/wiznet/Internet/DHCP/dhcp.o.d ${OBJECTDIR}/wolfmqtt/mqtt_client.o.d ${OBJECTDIR}/wolfmqtt/mqtt_sn_client.o.d ${OBJECTDIR}/wolfmqtt/mqtt_sn_packet.o.d ${OBJECTDIR}/wolfmqtt/mqtt_socket.o.d ${OBJECTDIR}/wolfmqtt/mqtt_packet.o.d ${OBJECTDIR}/wolfmqtt/mqttnet.o.d ${OBJECTDIR}/main.o.d ${OBJECTDIR}/wdt_driver.o.d ${OBJECTDIR}/wizchip_spi.o.d ${OBJECTDIR}/hamqtt.o.d ${OBJECTDIR}/time/my_time.o.d ${OBJECTDIR}/common/sntp.o.d
 
 # Object Files
-OBJECTFILES=${OBJECTDIR}/clock/sysclk.o ${OBJECTDIR}/common/parser.o ${OBJECTDIR}/fatfs/ff.o ${OBJECTDIR}/fatfs/ffsystem.o ${OBJECTDIR}/fatfs/ffunicode.o ${OBJECTDIR}/fatfs/sd.o ${OBJECTDIR}/fatfs/diskio.o ${OBJECTDIR}/nvm/nvm.o ${OBJECTDIR}/nvm/nvm_asm.o ${OBJECTDIR}/usb_cdc/udc.o ${OBJECTDIR}/usb_cdc/udi_cdc.o ${OBJECTDIR}/usb_cdc/udi_cdc_desc.o ${OBJECTDIR}/usb_cdc/usb_device.o ${OBJECTDIR}/usb_cdc/cdc.o ${OBJECTDIR}/wiznet/Ethernet/W5100/w5100.o ${OBJECTDIR}/wiznet/Ethernet/socket.o ${OBJECTDIR}/wiznet/Ethernet/wizchip_conf.o ${OBJECTDIR}/wiznet/Internet/DHCP/dhcp.o ${OBJECTDIR}/wiznet/Internet/SNTP/sntp.o ${OBJECTDIR}/wolfmqtt/mqtt_client.o ${OBJECTDIR}/wolfmqtt/mqtt_sn_client.o ${OBJECTDIR}/wolfmqtt/mqtt_sn_packet.o ${OBJECTDIR}/wolfmqtt/mqtt_socket.o ${OBJECTDIR}/wolfmqtt/mqtt_packet.o ${OBJECTDIR}/wolfmqtt/mqttnet.o ${OBJECTDIR}/main.o ${OBJECTDIR}/wdt_driver.o ${OBJECTDIR}/wizchip_spi.o ${OBJECTDIR}/hamqtt.o ${OBJECTDIR}/time/my_time.o ${OBJECTDIR}/common/common.o
+OBJECTFILES=${OBJECTDIR}/clock/sysclk.o ${OBJECTDIR}/common/parser.o ${OBJECTDIR}/common/common.o ${OBJECTDIR}/fatfs/ff.o ${OBJECTDIR}/fatfs/ffsystem.o ${OBJECTDIR}/fatfs/ffunicode.o ${OBJECTDIR}/fatfs/sd.o ${OBJECTDIR}/fatfs/diskio.o ${OBJECTDIR}/nvm/nvm.o ${OBJECTDIR}/nvm/nvm_asm.o ${OBJECTDIR}/usb_cdc/udc.o ${OBJECTDIR}/usb_cdc/udi_cdc.o ${OBJECTDIR}/usb_cdc/udi_cdc_desc.o ${OBJECTDIR}/usb_cdc/usb_device.o ${OBJECTDIR}/usb_cdc/cdc.o ${OBJECTDIR}/wiznet/Ethernet/W5100/w5100.o ${OBJECTDIR}/wiznet/Ethernet/socket.o ${OBJECTDIR}/wiznet/Ethernet/wizchip_conf.o ${OBJECTDIR}/wiznet/Internet/DHCP/dhcp.o ${OBJECTDIR}/wolfmqtt/mqtt_client.o ${OBJECTDIR}/wolfmqtt/mqtt_sn_client.o ${OBJECTDIR}/wolfmqtt/mqtt_sn_packet.o ${OBJECTDIR}/wolfmqtt/mqtt_socket.o ${OBJECTDIR}/wolfmqtt/mqtt_packet.o ${OBJECTDIR}/wolfmqtt/mqttnet.o ${OBJECTDIR}/main.o ${OBJECTDIR}/wdt_driver.o ${OBJECTDIR}/wizchip_spi.o ${OBJECTDIR}/hamqtt.o ${OBJECTDIR}/time/my_time.o ${OBJECTDIR}/common/sntp.o
 
 # Source Files
-SOURCEFILES=clock/sysclk.c common/parser.c fatfs/ff.c fatfs/ffsystem.c fatfs/ffunicode.c fatfs/sd.c fatfs/diskio.c nvm/nvm.c nvm/nvm_asm.s usb_cdc/udc.c usb_cdc/udi_cdc.c usb_cdc/udi_cdc_desc.c usb_cdc/usb_device.c usb_cdc/cdc.c wiznet/Ethernet/W5100/w5100.c wiznet/Ethernet/socket.c wiznet/Ethernet/wizchip_conf.c wiznet/Internet/DHCP/dhcp.c wiznet/Internet/SNTP/sntp.c wolfmqtt/mqtt_client.c wolfmqtt/mqtt_sn_client.c wolfmqtt/mqtt_sn_packet.c wolfmqtt/mqtt_socket.c wolfmqtt/mqtt_packet.c wolfmqtt/mqttnet.c main.c wdt_driver.c wizchip_spi.c hamqtt.c time/my_time.c common/common.c
+SOURCEFILES=clock/sysclk.c common/parser.c common/common.c fatfs/ff.c fatfs/ffsystem.c fatfs/ffunicode.c fatfs/sd.c fatfs/diskio.c nvm/nvm.c nvm/nvm_asm.s usb_cdc/udc.c usb_cdc/udi_cdc.c usb_cdc/udi_cdc_desc.c usb_cdc/usb_device.c usb_cdc/cdc.c wiznet/Ethernet/W5100/w5100.c wiznet/Ethernet/socket.c wiznet/Ethernet/wizchip_conf.c wiznet/Internet/DHCP/dhcp.c wolfmqtt/mqtt_client.c wolfmqtt/mqtt_sn_client.c wolfmqtt/mqtt_sn_packet.c wolfmqtt/mqtt_socket.c wolfmqtt/mqtt_packet.c wolfmqtt/mqttnet.c main.c wdt_driver.c wizchip_spi.c hamqtt.c time/my_time.c common/sntp.c
 
 # Pack Options 
 PACK_COMPILER_OPTIONS=-I "${DFP_DIR}/include"
@@ -129,6 +129,12 @@ ${OBJECTDIR}/common/parser.o: common/parser.c  .generated_files/flags/default/8d
 	@${RM} ${OBJECTDIR}/common/parser.o.d 
 	@${RM} ${OBJECTDIR}/common/parser.o 
 	 ${MP_CC}  $(MP_EXTRA_CC_PRE) -mmcu=atxmega128a3u ${PACK_COMPILER_OPTIONS} ${PACK_COMMON_OPTIONS} -g -DDEBUG  -gdwarf-2  -x c -c -D__$(MP_PROCESSOR_OPTION)__  -funsigned-char -funsigned-bitfields -O1 -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -DF_CPU=24000000 -D_WIZCHIP_=W5100  -I "wiznet/Ethernet" -Wall -MD -MP -MF "${OBJECTDIR}/common/parser.o.d" -MT "${OBJECTDIR}/common/parser.o.d" -MT ${OBJECTDIR}/common/parser.o  -o ${OBJECTDIR}/common/parser.o common/parser.c  -DXPRJ_default=$(CND_CONF)  $(COMPARISON_BUILD) 
+	
+${OBJECTDIR}/common/common.o: common/common.c  .generated_files/flags/default/428e5756c0ff41d48165715dbb0077ac81a5d72b .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
+	@${MKDIR} "${OBJECTDIR}/common" 
+	@${RM} ${OBJECTDIR}/common/common.o.d 
+	@${RM} ${OBJECTDIR}/common/common.o 
+	 ${MP_CC}  $(MP_EXTRA_CC_PRE) -mmcu=atxmega128a3u ${PACK_COMPILER_OPTIONS} ${PACK_COMMON_OPTIONS} -g -DDEBUG  -gdwarf-2  -x c -c -D__$(MP_PROCESSOR_OPTION)__  -funsigned-char -funsigned-bitfields -O1 -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -DF_CPU=24000000 -D_WIZCHIP_=W5100  -I "wiznet/Ethernet" -Wall -MD -MP -MF "${OBJECTDIR}/common/common.o.d" -MT "${OBJECTDIR}/common/common.o.d" -MT ${OBJECTDIR}/common/common.o  -o ${OBJECTDIR}/common/common.o common/common.c  -DXPRJ_default=$(CND_CONF)  $(COMPARISON_BUILD) 
 	
 ${OBJECTDIR}/fatfs/ff.o: fatfs/ff.c  .generated_files/flags/default/6369799ac1579ec9a592402dcf110598ecdd3d9 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
 	@${MKDIR} "${OBJECTDIR}/fatfs" 
@@ -220,12 +226,6 @@ ${OBJECTDIR}/wiznet/Internet/DHCP/dhcp.o: wiznet/Internet/DHCP/dhcp.c  .generate
 	@${RM} ${OBJECTDIR}/wiznet/Internet/DHCP/dhcp.o 
 	 ${MP_CC}  $(MP_EXTRA_CC_PRE) -mmcu=atxmega128a3u ${PACK_COMPILER_OPTIONS} ${PACK_COMMON_OPTIONS} -g -DDEBUG  -gdwarf-2  -x c -c -D__$(MP_PROCESSOR_OPTION)__  -funsigned-char -funsigned-bitfields -O1 -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -DF_CPU=24000000 -D_WIZCHIP_=W5100  -I "wiznet/Ethernet" -Wall -MD -MP -MF "${OBJECTDIR}/wiznet/Internet/DHCP/dhcp.o.d" -MT "${OBJECTDIR}/wiznet/Internet/DHCP/dhcp.o.d" -MT ${OBJECTDIR}/wiznet/Internet/DHCP/dhcp.o  -o ${OBJECTDIR}/wiznet/Internet/DHCP/dhcp.o wiznet/Internet/DHCP/dhcp.c  -DXPRJ_default=$(CND_CONF)  $(COMPARISON_BUILD) 
 	
-${OBJECTDIR}/wiznet/Internet/SNTP/sntp.o: wiznet/Internet/SNTP/sntp.c  .generated_files/flags/default/eb09ec78a69b72129bb851d712c07f678f36920e .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
-	@${MKDIR} "${OBJECTDIR}/wiznet/Internet/SNTP" 
-	@${RM} ${OBJECTDIR}/wiznet/Internet/SNTP/sntp.o.d 
-	@${RM} ${OBJECTDIR}/wiznet/Internet/SNTP/sntp.o 
-	 ${MP_CC}  $(MP_EXTRA_CC_PRE) -mmcu=atxmega128a3u ${PACK_COMPILER_OPTIONS} ${PACK_COMMON_OPTIONS} -g -DDEBUG  -gdwarf-2  -x c -c -D__$(MP_PROCESSOR_OPTION)__  -funsigned-char -funsigned-bitfields -O1 -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -DF_CPU=24000000 -D_WIZCHIP_=W5100  -I "wiznet/Ethernet" -Wall -MD -MP -MF "${OBJECTDIR}/wiznet/Internet/SNTP/sntp.o.d" -MT "${OBJECTDIR}/wiznet/Internet/SNTP/sntp.o.d" -MT ${OBJECTDIR}/wiznet/Internet/SNTP/sntp.o  -o ${OBJECTDIR}/wiznet/Internet/SNTP/sntp.o wiznet/Internet/SNTP/sntp.c  -DXPRJ_default=$(CND_CONF)  $(COMPARISON_BUILD) 
-	
 ${OBJECTDIR}/wolfmqtt/mqtt_client.o: wolfmqtt/mqtt_client.c  .generated_files/flags/default/8ea7cfefb727de3340cc8fb2be62230a25426296 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
 	@${MKDIR} "${OBJECTDIR}/wolfmqtt" 
 	@${RM} ${OBJECTDIR}/wolfmqtt/mqtt_client.o.d 
@@ -292,11 +292,11 @@ ${OBJECTDIR}/time/my_time.o: time/my_time.c  .generated_files/flags/default/48b3
 	@${RM} ${OBJECTDIR}/time/my_time.o 
 	 ${MP_CC}  $(MP_EXTRA_CC_PRE) -mmcu=atxmega128a3u ${PACK_COMPILER_OPTIONS} ${PACK_COMMON_OPTIONS} -g -DDEBUG  -gdwarf-2  -x c -c -D__$(MP_PROCESSOR_OPTION)__  -funsigned-char -funsigned-bitfields -O1 -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -DF_CPU=24000000 -D_WIZCHIP_=W5100  -I "wiznet/Ethernet" -Wall -MD -MP -MF "${OBJECTDIR}/time/my_time.o.d" -MT "${OBJECTDIR}/time/my_time.o.d" -MT ${OBJECTDIR}/time/my_time.o  -o ${OBJECTDIR}/time/my_time.o time/my_time.c  -DXPRJ_default=$(CND_CONF)  $(COMPARISON_BUILD) 
 	
-${OBJECTDIR}/common/common.o: common/common.c  .generated_files/flags/default/428e5756c0ff41d48165715dbb0077ac81a5d72b .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
+${OBJECTDIR}/common/sntp.o: common/sntp.c  .generated_files/flags/default/e0d313b2b19df24b83bc4c81102d33fde6be1d01 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
 	@${MKDIR} "${OBJECTDIR}/common" 
-	@${RM} ${OBJECTDIR}/common/common.o.d 
-	@${RM} ${OBJECTDIR}/common/common.o 
-	 ${MP_CC}  $(MP_EXTRA_CC_PRE) -mmcu=atxmega128a3u ${PACK_COMPILER_OPTIONS} ${PACK_COMMON_OPTIONS} -g -DDEBUG  -gdwarf-2  -x c -c -D__$(MP_PROCESSOR_OPTION)__  -funsigned-char -funsigned-bitfields -O1 -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -DF_CPU=24000000 -D_WIZCHIP_=W5100  -I "wiznet/Ethernet" -Wall -MD -MP -MF "${OBJECTDIR}/common/common.o.d" -MT "${OBJECTDIR}/common/common.o.d" -MT ${OBJECTDIR}/common/common.o  -o ${OBJECTDIR}/common/common.o common/common.c  -DXPRJ_default=$(CND_CONF)  $(COMPARISON_BUILD) 
+	@${RM} ${OBJECTDIR}/common/sntp.o.d 
+	@${RM} ${OBJECTDIR}/common/sntp.o 
+	 ${MP_CC}  $(MP_EXTRA_CC_PRE) -mmcu=atxmega128a3u ${PACK_COMPILER_OPTIONS} ${PACK_COMMON_OPTIONS} -g -DDEBUG  -gdwarf-2  -x c -c -D__$(MP_PROCESSOR_OPTION)__  -funsigned-char -funsigned-bitfields -O1 -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -DF_CPU=24000000 -D_WIZCHIP_=W5100  -I "wiznet/Ethernet" -Wall -MD -MP -MF "${OBJECTDIR}/common/sntp.o.d" -MT "${OBJECTDIR}/common/sntp.o.d" -MT ${OBJECTDIR}/common/sntp.o  -o ${OBJECTDIR}/common/sntp.o common/sntp.c  -DXPRJ_default=$(CND_CONF)  $(COMPARISON_BUILD) 
 	
 else
 ${OBJECTDIR}/clock/sysclk.o: clock/sysclk.c  .generated_files/flags/default/2bdca8e09ecc0e1ae17b257223879c6d5bedfdd2 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
@@ -310,6 +310,12 @@ ${OBJECTDIR}/common/parser.o: common/parser.c  .generated_files/flags/default/b3
 	@${RM} ${OBJECTDIR}/common/parser.o.d 
 	@${RM} ${OBJECTDIR}/common/parser.o 
 	 ${MP_CC}  $(MP_EXTRA_CC_PRE) -mmcu=atxmega128a3u ${PACK_COMPILER_OPTIONS} ${PACK_COMMON_OPTIONS}  -x c -c -D__$(MP_PROCESSOR_OPTION)__  -funsigned-char -funsigned-bitfields -O1 -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -DF_CPU=24000000 -D_WIZCHIP_=W5100  -I "wiznet/Ethernet" -Wall -MD -MP -MF "${OBJECTDIR}/common/parser.o.d" -MT "${OBJECTDIR}/common/parser.o.d" -MT ${OBJECTDIR}/common/parser.o  -o ${OBJECTDIR}/common/parser.o common/parser.c  -DXPRJ_default=$(CND_CONF)  $(COMPARISON_BUILD) 
+	
+${OBJECTDIR}/common/common.o: common/common.c  .generated_files/flags/default/c81d0da4cd915e7a418c981e7c9708757e860320 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
+	@${MKDIR} "${OBJECTDIR}/common" 
+	@${RM} ${OBJECTDIR}/common/common.o.d 
+	@${RM} ${OBJECTDIR}/common/common.o 
+	 ${MP_CC}  $(MP_EXTRA_CC_PRE) -mmcu=atxmega128a3u ${PACK_COMPILER_OPTIONS} ${PACK_COMMON_OPTIONS}  -x c -c -D__$(MP_PROCESSOR_OPTION)__  -funsigned-char -funsigned-bitfields -O1 -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -DF_CPU=24000000 -D_WIZCHIP_=W5100  -I "wiznet/Ethernet" -Wall -MD -MP -MF "${OBJECTDIR}/common/common.o.d" -MT "${OBJECTDIR}/common/common.o.d" -MT ${OBJECTDIR}/common/common.o  -o ${OBJECTDIR}/common/common.o common/common.c  -DXPRJ_default=$(CND_CONF)  $(COMPARISON_BUILD) 
 	
 ${OBJECTDIR}/fatfs/ff.o: fatfs/ff.c  .generated_files/flags/default/5d3f32cc03e4411b9862caf039ef6806a9320091 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
 	@${MKDIR} "${OBJECTDIR}/fatfs" 
@@ -401,12 +407,6 @@ ${OBJECTDIR}/wiznet/Internet/DHCP/dhcp.o: wiznet/Internet/DHCP/dhcp.c  .generate
 	@${RM} ${OBJECTDIR}/wiznet/Internet/DHCP/dhcp.o 
 	 ${MP_CC}  $(MP_EXTRA_CC_PRE) -mmcu=atxmega128a3u ${PACK_COMPILER_OPTIONS} ${PACK_COMMON_OPTIONS}  -x c -c -D__$(MP_PROCESSOR_OPTION)__  -funsigned-char -funsigned-bitfields -O1 -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -DF_CPU=24000000 -D_WIZCHIP_=W5100  -I "wiznet/Ethernet" -Wall -MD -MP -MF "${OBJECTDIR}/wiznet/Internet/DHCP/dhcp.o.d" -MT "${OBJECTDIR}/wiznet/Internet/DHCP/dhcp.o.d" -MT ${OBJECTDIR}/wiznet/Internet/DHCP/dhcp.o  -o ${OBJECTDIR}/wiznet/Internet/DHCP/dhcp.o wiznet/Internet/DHCP/dhcp.c  -DXPRJ_default=$(CND_CONF)  $(COMPARISON_BUILD) 
 	
-${OBJECTDIR}/wiznet/Internet/SNTP/sntp.o: wiznet/Internet/SNTP/sntp.c  .generated_files/flags/default/61bc25ed3db6c5b284e5ace53a40c75f4dcf604b .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
-	@${MKDIR} "${OBJECTDIR}/wiznet/Internet/SNTP" 
-	@${RM} ${OBJECTDIR}/wiznet/Internet/SNTP/sntp.o.d 
-	@${RM} ${OBJECTDIR}/wiznet/Internet/SNTP/sntp.o 
-	 ${MP_CC}  $(MP_EXTRA_CC_PRE) -mmcu=atxmega128a3u ${PACK_COMPILER_OPTIONS} ${PACK_COMMON_OPTIONS}  -x c -c -D__$(MP_PROCESSOR_OPTION)__  -funsigned-char -funsigned-bitfields -O1 -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -DF_CPU=24000000 -D_WIZCHIP_=W5100  -I "wiznet/Ethernet" -Wall -MD -MP -MF "${OBJECTDIR}/wiznet/Internet/SNTP/sntp.o.d" -MT "${OBJECTDIR}/wiznet/Internet/SNTP/sntp.o.d" -MT ${OBJECTDIR}/wiznet/Internet/SNTP/sntp.o  -o ${OBJECTDIR}/wiznet/Internet/SNTP/sntp.o wiznet/Internet/SNTP/sntp.c  -DXPRJ_default=$(CND_CONF)  $(COMPARISON_BUILD) 
-	
 ${OBJECTDIR}/wolfmqtt/mqtt_client.o: wolfmqtt/mqtt_client.c  .generated_files/flags/default/8eba3f854cef4027e4a8575aad0f51b6e1515359 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
 	@${MKDIR} "${OBJECTDIR}/wolfmqtt" 
 	@${RM} ${OBJECTDIR}/wolfmqtt/mqtt_client.o.d 
@@ -473,11 +473,11 @@ ${OBJECTDIR}/time/my_time.o: time/my_time.c  .generated_files/flags/default/72d2
 	@${RM} ${OBJECTDIR}/time/my_time.o 
 	 ${MP_CC}  $(MP_EXTRA_CC_PRE) -mmcu=atxmega128a3u ${PACK_COMPILER_OPTIONS} ${PACK_COMMON_OPTIONS}  -x c -c -D__$(MP_PROCESSOR_OPTION)__  -funsigned-char -funsigned-bitfields -O1 -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -DF_CPU=24000000 -D_WIZCHIP_=W5100  -I "wiznet/Ethernet" -Wall -MD -MP -MF "${OBJECTDIR}/time/my_time.o.d" -MT "${OBJECTDIR}/time/my_time.o.d" -MT ${OBJECTDIR}/time/my_time.o  -o ${OBJECTDIR}/time/my_time.o time/my_time.c  -DXPRJ_default=$(CND_CONF)  $(COMPARISON_BUILD) 
 	
-${OBJECTDIR}/common/common.o: common/common.c  .generated_files/flags/default/c81d0da4cd915e7a418c981e7c9708757e860320 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
+${OBJECTDIR}/common/sntp.o: common/sntp.c  .generated_files/flags/default/1d2a81513b04d660664ddb3fe14805ed619c485a .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
 	@${MKDIR} "${OBJECTDIR}/common" 
-	@${RM} ${OBJECTDIR}/common/common.o.d 
-	@${RM} ${OBJECTDIR}/common/common.o 
-	 ${MP_CC}  $(MP_EXTRA_CC_PRE) -mmcu=atxmega128a3u ${PACK_COMPILER_OPTIONS} ${PACK_COMMON_OPTIONS}  -x c -c -D__$(MP_PROCESSOR_OPTION)__  -funsigned-char -funsigned-bitfields -O1 -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -DF_CPU=24000000 -D_WIZCHIP_=W5100  -I "wiznet/Ethernet" -Wall -MD -MP -MF "${OBJECTDIR}/common/common.o.d" -MT "${OBJECTDIR}/common/common.o.d" -MT ${OBJECTDIR}/common/common.o  -o ${OBJECTDIR}/common/common.o common/common.c  -DXPRJ_default=$(CND_CONF)  $(COMPARISON_BUILD) 
+	@${RM} ${OBJECTDIR}/common/sntp.o.d 
+	@${RM} ${OBJECTDIR}/common/sntp.o 
+	 ${MP_CC}  $(MP_EXTRA_CC_PRE) -mmcu=atxmega128a3u ${PACK_COMPILER_OPTIONS} ${PACK_COMMON_OPTIONS}  -x c -c -D__$(MP_PROCESSOR_OPTION)__  -funsigned-char -funsigned-bitfields -O1 -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -DF_CPU=24000000 -D_WIZCHIP_=W5100  -I "wiznet/Ethernet" -Wall -MD -MP -MF "${OBJECTDIR}/common/sntp.o.d" -MT "${OBJECTDIR}/common/sntp.o.d" -MT ${OBJECTDIR}/common/sntp.o  -o ${OBJECTDIR}/common/sntp.o common/sntp.c  -DXPRJ_default=$(CND_CONF)  $(COMPARISON_BUILD) 
 	
 endif
 
