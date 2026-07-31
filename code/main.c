@@ -45,8 +45,6 @@
 
 FATFS SDFatFS;
 
-static uint8_t g_sntp_server_ip[4] = {192, 168, 1, 61};
-
 uint8_t ip_acquired = 0;
 
 static uint8_t g_ethernet_buf[512];
@@ -105,7 +103,7 @@ int main(int argc, char** argv) {
         print_network_information(cfg.g_net_info);
     }
     
-    SNTP_init(SOCKET_SNTP, g_sntp_server_ip, g_sntp_buf);
+    SNTP_init(SOCKET_SNTP, cfg.ntpip, g_sntp_buf);
     mqtt_init();
     
     PMIC.CTRL = PMIC_LOLVLEN_bm;        //Without USB 

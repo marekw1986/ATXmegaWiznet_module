@@ -23,7 +23,7 @@ static int8_t gwip_service(uint8_t inout, char * params);
 static int8_t ipmask_service(uint8_t inout, char * params);
 static int8_t dnsip_service(uint8_t inout, char * params);
 static int8_t dhcp_service(uint8_t inout, char * params);
-static int8_t ntpaddr_service(uint8_t inout, char * params);
+static int8_t ntpip_service(uint8_t inout, char * params);
 static int8_t ntpintv_service(uint8_t inout, char * params);
 static int8_t save_config_service(uint8_t inout, char * params);
 static int8_t mac_service(uint8_t inout, char * params);
@@ -42,7 +42,7 @@ const cmd_t commands[CMD_CNT] PROGMEM = {
 		{"netmask",     ipmask_service},
 		{"dns",         dnsip_service},
         {"dhcp",        dhcp_service},
-		{"ntp",         ntpaddr_service},
+		{"ntp",         ntpip_service},
         {"ntpintv",     ntpintv_service},
 		{"save",        save_config_service},
 		{"mac",         mac_service},
@@ -100,6 +100,16 @@ static int8_t status_service(uint8_t inout, char * params) {
 	char temp[50];
     
 	if (inout == READ_OR_EXECUTE) {
+        snprintf_P(temp, sizeof(temp), PSTR("Time: %ld "), rtc_get_timestamp());
+        cdc_puts(temp);
+        uint32_t set_time = rtc_get_last_set();
+        if (set_time == 0) {
+            cdc_puts_P(PSTR("(never set)\r\n"));
+        }
+        else {
+            snprintf_P(temp, sizeof(temp), PSTR("(set at %ld)\r\n"), set_time);
+            cdc_puts(temp);
+        }
         snprintf_P(temp, sizeof(temp), PSTR("Uptime: %ld\r\n"), get_uptime());
 		cdc_puts(temp);
         {
@@ -271,16 +281,19 @@ static int8_t dhcp_service(uint8_t inout, char * params) {
     return 0;
 }
 
-static int8_t ntpaddr_service(uint8_t inout, char * params) {
-	if (inout == SET_VALUE) {
-		if (!params) return -1;
-		strncpy(cfg.ntpaddr, params, sizeof(cfg.ntpaddr) - 1);
-		cfg.ntpaddr[sizeof(cfg.ntpaddr) - 1] = '\0';
-	}
+static int8_t ntpip_service(uint8_t inout, char * params) {
+	char temp[50];
     
-	cdc_puts(cfg.ntpaddr);
-    cdc_puts_P(PSTR("\r\n"));
-	return 0;
+	if (inout == SET_VALUE) {
+        if (!(parse_ip(params, cfg.ntpip))) {
+            cdc_puts_P(PSTR("Invalid IP address\r\n"));
+            return -1;
+        }
+    }
+
+    snprintf_P(temp, sizeof(temp), PSTR("%i.%i.%i.%i\r\n"), cfg.ntpip[0], cfg.ntpip[1], cfg.ntpip[2], cfg.ntpip[3]);
+    cdc_puts(temp);
+    return 0;
 }
 
 static int8_t ntpintv_service(uint8_t inout, char * params) {

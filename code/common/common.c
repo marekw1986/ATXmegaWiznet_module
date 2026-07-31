@@ -22,13 +22,9 @@ const cfg_t pgm_cfg PROGMEM = {
         NETINFO_DHCP        
     },
     //ntpaddr
-	"ntp.icm.edu.pl",
+	{192, 168, 1, 61},
 	//ntp_update_interval
-	3600,
-	//dht_update_interval
-	5,
-	//log_interval
-	30
+	3600
 };
 
 

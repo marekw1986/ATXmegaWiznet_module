@@ -22,6 +22,7 @@ void time_init (void);
 uint32_t millis (void);
 uint32_t rtc_get_timestamp(void);
 void rtc_set_timestamp(uint32_t new);
+uint32_t rtc_get_last_set(void);
 uint32_t get_uptime(void);
 #ifdef	__cplusplus
 }

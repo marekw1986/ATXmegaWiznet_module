@@ -20,10 +20,8 @@
 
 typedef struct {
     wiz_NetInfo g_net_info;
-    char ntpaddr[51];
+    uint8_t ntpip[4];
 	uint16_t ntp_update_interval;
-	uint8_t dht_update_interval;
-	uint16_t log_interval;
 } cfg_t;
 
 

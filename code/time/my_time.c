@@ -6,6 +6,7 @@
 
 volatile uint32_t milliseconds = 0;
 volatile uint32_t rtc = 0;
+uint32_t rtc_set = 0;
 volatile uint32_t uptime = 0;
 
 void time_init (void) {
@@ -34,7 +35,12 @@ uint32_t rtc_get_timestamp(void) {
 void rtc_set_timestamp(uint32_t new) {
     ATOMIC_BLOCK(ATOMIC_RESTORESTATE) {
         rtc = new;
-    }    
+    }
+    rtc_set = new;
+}
+
+uint32_t rtc_get_last_set(void) {
+    return rtc_set;
 }
 
 uint32_t get_uptime(void) {
