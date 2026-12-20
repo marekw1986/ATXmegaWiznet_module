@@ -27,6 +27,9 @@
 #ifndef WOLFMQTT_TYPES_H
 #define WOLFMQTT_TYPES_H
 
+/* Local patch (ATxmega port): always load the project options */
+#include "options.h"
+
 /* configuration for Arduino */
 #ifdef ARDUINO
     #include "wolfmqtt/options.h"

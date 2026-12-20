@@ -114,7 +114,7 @@
  * Define it when the transfer CDC Device to Host is a low rate (<512000 bauds)
  * to reduce CDC buffers size.
  */
-//#define  UDI_CDC_LOW_RATE
+#define  UDI_CDC_LOW_RATE   // 2x64 B per direction instead of 2x320 B (saves ~1 KB RAM)
 
 //! Default configuration of communication port
 #define  UDI_CDC_DEFAULT_RATE             115200

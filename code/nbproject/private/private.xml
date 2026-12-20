@@ -3,26 +3,16 @@
     <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
-            <file>file:/home/marek/Dropbox/Projekty/ATXMegaWiznet_module/code/asf/common/services/usb/udc/udc.c</file>
-            <file>file:/home/marek/Dropbox/Projekty/ATXMegaWiznet_module/code/usb_cdc/cdc.c</file>
-            <file>file:/home/marek/Dropbox/Projekty/ATXMegaWiznet_module/code/wiznet/Internet/SNTP/sntp.c</file>
-            <file>file:/home/marek/Dropbox/Projekty/ATXMegaWiznet_module/code/usb_cdc/usb_device.h</file>
-            <file>file:/home/marek/Dropbox/Projekty/ATXMegaWiznet_module/code/usb_cdc/usb_device.c</file>
-            <file>file:/home/marek/Dropbox/Projekty/ATXMegaWiznet_module/code/clock/conf_clock.h</file>
-            <file>file:/home/marek/Dropbox/Projekty/ATXMegaWiznet_module/code/common/gas.h</file>
-            <file>file:/home/marek/Dropbox/Projekty/ATXMegaWiznet_module/code/usb_cdc/cdc.h</file>
-            <file>file:/home/marek/Dropbox/Projekty/ATXMegaWiznet_module/code/usb_cdc/conf_usb.h</file>
-            <file>file:/home/marek/Dropbox/Projekty/ATXMegaWiznet_module/code/common/common.c</file>
-            <file>file:/home/marek/Dropbox/Projekty/ATXMegaWiznet_module/code/usb_cdc/udc.c</file>
-            <file>file:/home/marek/Dropbox/Projekty/ATXMegaWiznet_module/code/usb_cdc/usb_protocol.h</file>
-            <file>file:/home/marek/Dropbox/Projekty/ATXMegaWiznet_module/code/clock/sysclk.c</file>
-            <file>file:/home/marek/Dropbox/Projekty/ATXMegaWiznet_module/code/common/parser.c</file>
-            <file>file:/home/marek/Dropbox/Projekty/ATXMegaWiznet_module/code/common/common.h</file>
-            <file>file:/home/marek/Dropbox/Projekty/ATXMegaWiznet_module/code/main.c</file>
-            <file>file:/home/marek/Dropbox/Projekty/ATXMegaWiznet_module/code/nvm/nvm_asm.s</file>
-            <file>file:/home/marek/Dropbox/Projekty/ATXMegaWiznet_module/code/usb_cdc/udc.h</file>
-            <file>file:/home/marek/Dropbox/Projekty/ATXMegaWiznet_module/code/time/my_time.c</file>
-            <file>file:/home/marek/Dropbox/Projekty/ATXMegaWiznet_module/code/clock/sysclk.h</file>
+            <file>file:/home/marek/Projekty/ATXmegaWiznet_module/code/main.c</file>
+            <file>file:/home/marek/Projekty/ATXmegaWiznet_module/code/wolfmqtt/mqtt_client.h</file>
+            <file>file:/home/marek/Projekty/ATXmegaWiznet_module/code/wolfmqtt/mqttnet.c</file>
+            <file>file:/home/marek/Projekty/ATXmegaWiznet_module/code/hamqtt.c</file>
+            <file>file:/home/marek/Projekty/ATXmegaWiznet_module/code/wiznet/Ethernet/socket.c</file>
+            <file>file:/home/marek/Projekty/ATXmegaWiznet_module/code/wiznet/Ethernet/W5100/w5100.c</file>
+            <file>file:/home/marek/Projekty/ATXmegaWiznet_module/code/wiznet/Ethernet/W5100/w5100.h</file>
+            <file>file:/home/marek/Projekty/ATXmegaWiznet_module/code/wiznet/Ethernet/wizchip_conf.h</file>
+            <file>file:/home/marek/Projekty/ATXmegaWiznet_module/code/wiznet/Ethernet/wizchip_conf.c</file>
+            <file>file:/home/marek/Projekty/ATXmegaWiznet_module/code/wizchip_spi.c</file>
         </group>
     </open-files>
 </project-private>

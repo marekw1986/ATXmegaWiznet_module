@@ -19,15 +19,8 @@
  * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1335, USA
  */
 
-#ifndef EAGAIN
-    #define EAGAIN        (-11)
-#endif
-
-#ifndef EWOULDBLOCK
-    #define EWOULDBLOCK   EAGAIN
-#endif
-
-/* default blank options for autoconf */
+/* Project configuration for wolfMQTT on ATxmega + W5100.
+ * Included unconditionally from mqtt_types.h (local patch). */
 
 #ifndef WOLFMQTT_OPTIONS_H
 #define WOLFMQTT_OPTIONS_H
@@ -44,33 +37,37 @@
  * ============================= */
 #define WOLFMQTT_NONBLOCK
 
+/* mqtt_socket.c compares net callback results against EWOULDBLOCK/EAGAIN;
+ * avr-libc has neither. Use a value no MqttNet callback ever returns
+ * (-11 would collide with MQTT_CODE_ERROR_PROPERTY). */
+#ifndef EAGAIN
+    #define EAGAIN        (-1011)
+#endif
+#ifndef EWOULDBLOCK
+    #define EWOULDBLOCK   EAGAIN
+#endif
+
 /* =============================
  * Features (keep minimal)
  * ============================= */
 #define WOLFMQTT_ENABLE_CLIENT
 
-/* Disable things you don't need */
-#undef  WOLFMQTT_ENABLE_SN
-#undef  WOLFMQTT_ENABLE_V5
-#undef  WOLFMQTT_ENABLE_DEBUG
-#undef  WOLFMQTT_ENABLE_PUBLISH_CB
+/* Not used: MQTT-SN, MQTT v5, TLS, debug output, multithreading */
+#undef  WOLFMQTT_SN
+#undef  WOLFMQTT_V5
+#undef  ENABLE_MQTT_TLS
+#undef  WOLFMQTT_DEBUG_CLIENT
+#undef  WOLFMQTT_DEBUG_SOCKET
+#undef  WOLFMQTT_MULTITHREAD
 
-/* =============================
- * Memory
- * ============================= */
-/* Use static buffers (no malloc) */
-#define WOLFMQTT_NO_MALLOC
-
-/* =============================
- * Timing
- * ============================= */
-/* We pass timeout manually */
-#define WOLFMQTT_NO_TIME
+/* Timeouts are enforced by the application state machine (hamqtt.c),
+ * the MqttNet callbacks never block. */
 
 /* =============================
  * Data types (important for AVR)
  * ============================= */
 #include <stdint.h>
+#define WOLFMQTT_CUSTOM_TYPES
 typedef uint8_t  byte;
 typedef uint16_t word16;
 typedef uint32_t word32;

@@ -47,7 +47,7 @@ FATFS SDFatFS;
 
 uint8_t ip_acquired = 0;
 
-static uint8_t g_ethernet_buf[512];
+static uint8_t g_ethernet_buf[548];   // DHCP needs RIP_MSG_SIZE (236 + 312) bytes
 static uint8_t g_sntp_buf[64];
 
 void dhcp_handle(void);
@@ -78,7 +78,7 @@ int main(int argc, char** argv) {
     
     stdout = &mystdout;
     
-    printf(PSTR("Start...\r\n"));
+    printf_P(PSTR("Start...\r\n"));
     
     check_and_load_defaults();
     time_init();
@@ -118,7 +118,7 @@ int main(int argc, char** argv) {
     while (1) {
         dhcp_handle();
         sntp_handle();
-//        mqtt_handle();
+        mqtt_handle();
         handle_blink();
         handle_write();
         disk_timerproc();
@@ -258,7 +258,7 @@ static inline void handle_write(void) {
             f_close(&file);
             return;
         }
-        printf(PSTR("f_puts\r\n"));
+        printf_P(PSTR("f_puts\r\n"));
         f_puts("Testowy zapis\r\n", &file);
         //f_sync(&file);
         printf_P(PSTR("f_close\r\n"));

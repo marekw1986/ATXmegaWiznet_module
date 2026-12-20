@@ -7,9 +7,13 @@
 extern "C" {
 #endif
 
-void mqtt_init(void);
+/* W5100 socket used for the MQTT TCP connection (0..3; DHCP=1, SNTP=2) */
+#ifndef MQTT_NET_SOCKET
+#define MQTT_NET_SOCKET 0
+#endif
+
 int MqttClientNetInit(MqttNet* net);
-    
+
 #ifdef	__cplusplus
 }
 #endif
