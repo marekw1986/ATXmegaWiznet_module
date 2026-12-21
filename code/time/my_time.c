@@ -10,7 +10,7 @@ uint32_t rtc_set = 0;
 volatile uint32_t uptime = 0;
 
 void time_init (void) {
-    TCC0_PER =  32000; //0x7D00;
+    TCC0_PER = (F_CPU / 1000UL) - 1;   // overflow every PER+1 clocks -> 1 kHz tick (23999 @ 24 MHz)
     TCC0.CTRLA = TC_CLKSEL_DIV1_gc;
     TCC0.CTRLB = TC_WGMODE_NORMAL_gc; 
     TCC0.INTCTRLA = TC_OVFINTLVL_LO_gc;

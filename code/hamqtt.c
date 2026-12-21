@@ -51,7 +51,19 @@ static MqttTopic sub_topics[1];
 
 static int mqtt_message_cb(MqttClient *cl, MqttMessage *msg, byte msg_new, byte msg_done);
 
+/* Debug tracing: print every state change, and around the first call made
+ * in each state, so a hang/crash inside a wolfMQTT call is visible.
+ * Set to 0 to silence. */
+#define MQTT_TRACE 1
+#if MQTT_TRACE
+static uint8_t trace_first = 0;    /* 1 = first call in this state not traced yet */
+#endif
+
 static void enter_state(state_t s) {
+#if MQTT_TRACE
+    printf_P(PSTR("MQTT state %u -> %u @%lu\r\n"), (unsigned)state, (unsigned)s, millis());
+    trace_first = 1;
+#endif
     state = s;
     state_timer = millis();
     memset(&op, 0, sizeof(op));
@@ -90,7 +102,14 @@ void mqtt_init(void) {
 }
 
 void mqtt_handle(void) {
-    int rc;
+    int rc = MQTT_CODE_CONTINUE;
+#if MQTT_TRACE
+    uint8_t traced = (trace_first && state != MQTT_IDLE);
+    if (traced) {
+        trace_first = 0;
+        printf_P(PSTR("MQTT st %u: call...\r\n"), (unsigned)state);
+    }
+#endif
 
     switch (state) {
         case MQTT_IDLE:
@@ -102,6 +121,9 @@ void mqtt_handle(void) {
         case MQTT_NET_CONNECT:
             rc = MqttClient_NetConnect(&client, MQTT_BROKER_HOST, MQTT_BROKER_PORT,
                                        MQTT_CMD_TIMEOUT_MS, 0, NULL);
+#if MQTT_TRACE
+            if (traced) printf_P(PSTR("MQTT st %u: rc=%d\r\n"), (unsigned)state, rc);
+#endif
             if (rc == MQTT_CODE_CONTINUE) {
                 break;
             }
@@ -119,6 +141,9 @@ void mqtt_handle(void) {
                 op.connect.keep_alive_sec = MQTT_KEEP_ALIVE_S;
             }
             rc = MqttClient_Connect(&client, &op.connect);
+#if MQTT_TRACE
+            if (traced) printf_P(PSTR("MQTT st %u: rc=%d\r\n"), (unsigned)state, rc);
+#endif
             if (rc == MQTT_CODE_CONTINUE) {
                 if (op_timed_out()) mqtt_fail(PSTR("CONNECT timeout"), rc);
                 break;
@@ -141,6 +166,9 @@ void mqtt_handle(void) {
                 op.subscribe.topics = sub_topics;
             }
             rc = MqttClient_Subscribe(&client, &op.subscribe);
+#if MQTT_TRACE
+            if (traced) printf_P(PSTR("MQTT st %u: rc=%d\r\n"), (unsigned)state, rc);
+#endif
             if (rc == MQTT_CODE_CONTINUE) {
                 if (op_timed_out()) mqtt_fail(PSTR("SUBSCRIBE timeout"), rc);
                 break;
@@ -161,6 +189,9 @@ void mqtt_handle(void) {
                 op.publish.total_len = sizeof(MQTT_MESSAGE) - 1;
             }
             rc = MqttClient_Publish(&client, &op.publish);
+#if MQTT_TRACE
+            if (traced) printf_P(PSTR("MQTT st %u: rc=%d\r\n"), (unsigned)state, rc);
+#endif
             /* PUB_CONTINUE: payload larger than TX buffer, next chunk pending */
             if (rc == MQTT_CODE_CONTINUE || rc == MQTT_CODE_PUB_CONTINUE) {
                 if (op_timed_out()) mqtt_fail(PSTR("PUBLISH timeout"), rc);
@@ -176,6 +207,9 @@ void mqtt_handle(void) {
 
         case MQTT_HANDLE_CONNECTION:
             rc = MqttClient_WaitMessage(&client, 0);
+#if MQTT_TRACE
+            if (traced) printf_P(PSTR("MQTT st %u: rc=%d\r\n"), (unsigned)state, rc);
+#endif
             if (rc != MQTT_CODE_SUCCESS && rc != MQTT_CODE_CONTINUE) {
                 mqtt_fail(PSTR("connection"), rc);
                 break;
@@ -190,6 +224,9 @@ void mqtt_handle(void) {
 
         case MQTT_PING:
             rc = MqttClient_Ping_ex(&client, &op.ping);
+#if MQTT_TRACE
+            if (traced) printf_P(PSTR("MQTT st %u: rc=%d\r\n"), (unsigned)state, rc);
+#endif
             if (rc == MQTT_CODE_CONTINUE) {
                 if (op_timed_out()) mqtt_fail(PSTR("PING timeout"), rc);
                 break;

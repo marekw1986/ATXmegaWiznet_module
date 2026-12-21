@@ -186,9 +186,16 @@ static int MqttDecode_FixedHeader(byte *rx_buf, int rx_buf_len, int *remain_len,
 {
     int header_len;
     MqttPacket* header = (MqttPacket*)rx_buf;
+    word32 remain = 0;
 
-    /* Decode the length remaining */
-    header_len = MqttDecode_Vbi(header->len, (word32*)remain_len, rx_buf_len);
+    /* Decode the length remaining.
+     * Local patch: remain_len is an int (16-bit on AVR); the original
+     * (word32*)remain_len cast wrote 4 bytes into it, clobbering the saved
+     * frame pointer of every caller (stack corruption -> SP ~0, jump to 0). */
+    header_len = MqttDecode_Vbi(header->len, &remain, rx_buf_len);
+    if (remain_len) {
+        *remain_len = (int)remain;
+    }
     if (header_len < 0) {
         return header_len;
     }
@@ -2145,9 +2152,15 @@ int MqttPacket_Read(MqttClient *client, byte* rx_buf, int rx_buf_len,
             if (rx_buf_len < (client->packet.header_len - (i + 1))) {
                 return MQTT_TRACE_ERROR(MQTT_CODE_ERROR_OUT_OF_BUFFER);
             }
-            rc = MqttDecode_Vbi(header->len,
-                    (word32*)&client->packet.remain_len,
-                    rx_buf_len - (client->packet.header_len - (i + 1)));
+            {
+                /* Local patch: remain_len is an int (16-bit on AVR); decoding
+                 * straight into it via (word32*) wrote 4 bytes and clobbered
+                 * the next field of MqttPkRead. */
+                word32 remain = 0;
+                rc = MqttDecode_Vbi(header->len, &remain,
+                        rx_buf_len - (client->packet.header_len - (i + 1)));
+                client->packet.remain_len = (int)remain;
+            }
             if (rc < 0) { /* Indicates error */
                 return MqttPacket_HandleNetError(client, rc);
             }

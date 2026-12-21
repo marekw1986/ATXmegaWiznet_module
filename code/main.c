@@ -67,7 +67,7 @@ static void wizchip_dhcp_conflict(void);
 int main(int argc, char** argv) {
     FRESULT res;
     static uint32_t watchdog_timer = 0;
-    static uint32_t test_timer = 0;
+    //static uint32_t test_timer = 0;
     //unsigned int sockaddr;
 	//unsigned char mysocket;
     

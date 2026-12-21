@@ -80,7 +80,7 @@ void wizchip_initialize(void) {
     reg_wizchip_cris_cbfunc(wizchip_critical_section_lock, wizchip_critical_section_unlock);
 
     /* W5x00, W6x00 initialize */
-    uint8_t temp;
+    //uint8_t temp;
 #if (_WIZCHIP_ == W5100)
 uint8_t memsize[2][4] = {{2, 2, 2, 2}, {2, 2, 2, 2}};
 #elif (_WIZCHIP_ == W5100S)
